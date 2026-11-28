@@ -4,7 +4,7 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
-- Proposal for v0.3.1, students and guardian approval (`docs/proposals/v0.3.1-students.md`). Hosts decide how guardians are verified, and every receipt records the method.
+- Proposal for v0.3.1, students and guardian approval (`docs/proposals/v0.3.1-students.md`). Hosts decide how guardians are verified, and every receipt records the method. One guardian's approval is enough, and a school's access to its own records stays outside the harness.
 - Early draft proposal for two-way trust between agents (`docs/proposals/agent-mediated-trust.md`): staged disclosure in both directions, with conditions, exchanges and rules for agents. Targeted at v0.5.
 
 ## 0.3.0 — 2026-11-28
