@@ -70,7 +70,12 @@
     {
       "title": "v0.3 proposal: protected access, provenance and profile kinds",
       "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3-access-and-provenance.md",
-      "description": "Draft. Serves non-public sections from a protected endpoint via OAuth (UMA 2.0), adds provenance to every claim, profile kinds, organisation harnesses and a delegate role"
+      "description": "Accepted, being built. Serves non-public sections from a protected endpoint via OAuth (UMA 2.0), adds provenance to every claim, profile kinds, organisation harnesses and a delegate role"
+    },
+    {
+      "title": "v0.3.1 proposal: students and guardian approval",
+      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3.1-students.md",
+      "description": "Proposed. Adds a student profile kind: no public data, never indexed, and approval from both the student and a guardian for every grant of a minor's data"
     },
     {
       "title": "Two-way trust between agents",

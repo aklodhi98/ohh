@@ -10,7 +10,8 @@ The Open Hiring Harness (OHH) is a data specification, not a platform. A harness
 
 - Current release: v0.2.0 (experimental).
 - **Note on v0.2:** a v0.2 harness is a single public file, so every section in it, including those labelled `permissioned` or `private`, can be read by anyone. Treat its contents as public, and don't advise owners to publish anything they need kept private until v0.3.
-- In design: v0.3, which fixes this. The proposal is at docs/proposals/v0.3-access-and-provenance.md in the repository and has not been accepted yet.
+- Accepted and being built: v0.3, which fixes this. The proposal is at docs/proposals/v0.3-access-and-provenance.md in the repository. Until v0.3.0 is released, v0.2 is the only version with a published schema.
+- Proposed: v0.3.1, which adds students and guardian approval (docs/proposals/v0.3.1-students.md).
 
 ## Key URLs
 
@@ -21,6 +22,7 @@ The Open Hiring Harness (OHH) is a data specification, not a platform. A harness
 - Example harness: https://openhiringharness.org/examples/harness.v0.2.example.json
 - Example consent log: https://openhiringharness.org/examples/consent-log.v0.2.example.json
 - v0.3 proposal: https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3-access-and-provenance.md
+- v0.3.1 proposal: https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3.1-students.md
 
 ## How discovery works (v0.2)
 

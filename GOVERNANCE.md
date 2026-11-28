@@ -15,8 +15,11 @@ The Open Hiring Harness is an open specification **stewarded by [Guidebeam](http
 
 ## How changes are decided
 
-1. **Minor changes** (fixes, clarifications, new optional fields that break nothing) are merged by a maintainer after review.
-2. **Breaking changes** start as a proposal in [`docs/proposals/`](docs/proposals/), opened as a pull request. The proposal stays open for comment for at least 14 days before a maintainer accepts or declines it, with reasons recorded in the pull request.
-3. Accepted breaking changes ship in the next minor version while the specification is below 1.0.
+While the specification is below 1.0 and has no independent implementers, the maintainer decides changes directly:
 
-This model will be revisited if the number of independent implementers grows.
+1. **Minor changes** (fixes, clarifications, new optional fields that break nothing) are merged by a maintainer.
+2. **Breaking changes** are still written up as a proposal in [`docs/proposals/`](docs/proposals/) before the schema changes, so the reasoning is on record, and announced in an issue. The maintainer accepts or declines the proposal in that issue, with reasons.
+3. Anyone may comment on a proposal at any time, before or after it is decided, and comments get a reply.
+4. Accepted breaking changes ship in the next minor or patch version while the specification is below 1.0.
+
+**When this changes.** Once anyone other than Guidebeam announces in this repository that they are building a host or consumer of the specification, breaking changes get a comment period of at least 14 days before they are accepted. The model will be revisited again as the number of independent implementers grows.

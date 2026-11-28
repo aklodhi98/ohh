@@ -4,6 +4,9 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
+- The v0.3 proposal is accepted (28 November 2026). The comment period drew no comments. The schema and other deliverables follow.
+- Proposal for v0.3.1, students and guardian approval (`docs/proposals/v0.3.1-students.md`). Hosts decide how guardians are verified, and every receipt records the method.
+- `GOVERNANCE.md`: while there are no independent implementers, the maintainer decides changes directly. Breaking changes are still written up as proposals and announced in an issue. A 14-day comment period applies once someone other than Guidebeam announces they are building a host or consumer.
 - v0.3 proposal: protected access, claim provenance and profile kinds (`docs/proposals/v0.3-access-and-provenance.md`). Students deferred to v0.3.1. Open for comment from 30 October to 13 November 2026 in issue #1.
 - The site is rewritten around the v0.3 direction: an interactive example of a harness read by anyone and by an approved recruiter, how access works, provenance, who it's for, a roadmap, questions, light and dark themes, and a mobile layout. It is now a Next.js static export in `site/`, built on the Mainline template (MIT + Commons Clause, see `site/LICENSE`), and the deploy builds it before publishing.
 - `llms.txt` is rewritten to separate what v0.2 does from what v0.3 proposes, and no longer describes agent entity types as supported.

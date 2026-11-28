@@ -13,7 +13,7 @@ const stages = [
   },
   {
     version: "v0.3",
-    state: "In design",
+    state: "Accepted, being built",
     title: "Protected access, provenance and profile kinds",
     description:
       "Public and protected parts, access through OAuth, a source on every claim, and room for job seekers, employees and employers. Agents must say who they act for.",
@@ -21,10 +21,11 @@ const stages = [
   },
   {
     version: "v0.3.1",
-    state: "Planned",
+    state: "Proposed",
     title: "Students and guardian consent",
     description:
       "Harnesses for people in school, with no public file by default and approval from a guardian as well as the student.",
+    link: { label: "Read the proposal", href: links.studentsProposal },
   },
   {
     version: "v0.4",
