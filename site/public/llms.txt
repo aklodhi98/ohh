@@ -4,24 +4,24 @@
 
 ## What this is
 
-The Open Hiring Harness (OHH) is a data specification, not a platform. A harness describes a person's professional offer and record (identity, roles, skills, rates, availability, proof, reputation and career fit) together with the rules for who may read what. Organisations that hire can publish one too. It is stewarded by Guidebeam and licensed under Apache 2.0.
+The Open Hiring Harness (OHH) is a data specification, not a platform. A harness describes a person's professional offer and record (identity, roles, skills, rates, availability, proof, reputation and career fit) together with the rules for who may read what. Organisations that hire can publish one too. It is maintained independently by Adnan Lodhi and licensed under Apache 2.0. No company owns or sponsors it.
 
 ## Status
 
 - Current release: v0.3.0 (experimental). The normative text is the accepted proposal at docs/proposals/v0.3-access-and-provenance.md in the repository, with the schemas below.
-- Next: v0.3.1, students and guardian approval (proposed, docs/proposals/v0.3.1-students.md). Until then, harnesses are for people aged 18 or over.
+- Age: harnesses are for people aged 18 or over. OHH isn't designed for school students' records.
 - Previous: v0.2.0. A v0.2 harness is a single public file, so every section in it, including those labelled `permissioned` or `private`, can be read by anyone. Treat a v0.2 harness's contents as public.
 
 ## Key URLs
 
 - Specification site: https://openhiringharness.org/
-- GitHub repository: https://github.com/Guidebeamai/ohh
+- GitHub repository: https://github.com/aklodhi98/ohh
 - Machine-readable manifest: https://openhiringharness.org/spec.json
 - Harness schema (v0.3): https://openhiringharness.org/schema/open-hiring-harness.v0.3.schema.json. The root validates a published harness; `#/$defs/ResolvedHarness` validates a harness merged with its protected sections.
 - Purpose claim schema: https://openhiringharness.org/schema/purpose-claim.v0.3.schema.json
 - Consent log schema: https://openhiringharness.org/schema/consent-log.v0.3.schema.json
 - Example published harness: https://openhiringharness.org/examples/v0.3/independent.published.json (also job-seeker, employee and employer)
-- Access walkthrough: https://github.com/Guidebeamai/ohh/blob/main/docs/access-walkthrough.md
+- Access walkthrough: https://github.com/aklodhi98/ohh/blob/main/docs/access-walkthrough.md
 - v0.2 schema (previous): https://openhiringharness.org/schema/open-hiring-harness.v0.2.schema.json
 
 ## Discovery
@@ -54,7 +54,6 @@ Identify your client with a Client ID Metadata Document (an HTTPS `client_id`), 
 ## Roadmap
 
 - v0.3 — protected access, provenance, profile kinds (current)
-- v0.3.1 — students and guardian approval (proposed)
 - v0.4 — verifiable claims via W3C Verifiable Credentials and Open Badges 3.0 (planned)
 - v0.5 — two-way trust between agents: each side reveals more in stages, unlocked by what the other side has shown (early draft: docs/proposals/agent-mediated-trust.md)
 - Later — AI agents as hireable entities (proposal: docs/proposals/agent-entities.md)

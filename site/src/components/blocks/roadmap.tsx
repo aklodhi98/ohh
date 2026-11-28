@@ -20,14 +20,6 @@ const stages = [
     link: { label: "Read the spec", href: links.proposal },
   },
   {
-    version: "v0.3.1",
-    state: "Proposed",
-    title: "Students and guardian consent",
-    description:
-      "Harnesses for people in school, with no public file by default and approval from a guardian as well as the student.",
-    link: { label: "Read the proposal", href: links.studentsProposal },
-  },
-  {
     version: "v0.4",
     state: "Planned",
     title: "Claims anyone can check",

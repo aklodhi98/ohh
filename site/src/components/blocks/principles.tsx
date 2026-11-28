@@ -23,7 +23,7 @@ const principles = [
   },
   {
     title: "Anyone can implement it",
-    description: "Nothing in the specification needs Guidebeam's software or accounts.",
+    description: "Nothing in the specification needs any one company's software or accounts.",
     icon: Unplug,
   },
   {

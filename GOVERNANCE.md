@@ -1,10 +1,10 @@
 # Governance
 
-The Open Hiring Harness is an open specification **stewarded by [Guidebeam](https://guidebeam.com)**. Stewardship means Guidebeam maintains the repository, the site at [openhiringharness.org](https://openhiringharness.org) and the release process. It does not mean the specification exists to serve Guidebeam.
+The Open Hiring Harness is an independent open specification, maintained by [Adnan Lodhi](https://github.com/aklodhi98). The maintainer looks after the repository, the site at [openhiringharness.org](https://openhiringharness.org) and the release process. No company owns or sponsors it.
 
 ## Commitments
 
-- **Implementable by anyone.** Nothing in the specification may require Guidebeam's software, services or accounts.
+- **Implementable by anyone.** Nothing in the specification may require any one company's software, services or accounts.
 - **No vendor-specific fields.** Extensions that only one implementer needs belong in that implementer's namespace, not in the core schema.
 - **Open licence.** The specification, schema and examples stay under Apache 2.0.
 - **Decisions in public.** Changes are discussed in issues and pull requests on this repository.
@@ -22,4 +22,4 @@ While the specification is below 1.0 and has no independent implementers, the ma
 3. Anyone may comment on a proposal at any time, before or after it is decided, and comments get a reply.
 4. Accepted breaking changes ship in the next minor or patch version while the specification is below 1.0.
 
-**When this changes.** Once anyone other than Guidebeam announces in this repository that they are building a host or consumer of the specification, breaking changes get a comment period of at least 14 days before they are accepted. The model will be revisited again as the number of independent implementers grows.
+**When this changes.** Once anyone other than the maintainer announces in this repository that they are building a host or consumer of the specification, breaking changes get a comment period of at least 14 days before they are accepted. The model will be revisited again as the number of independent implementers grows.

@@ -12,21 +12,19 @@ const navigation = [
 
 const external = [
   { name: "GitHub", href: links.repo },
-  { name: "Guidebeam", href: links.guidebeam },
 ];
 
 export function Footer() {
   return (
     <footer className="flex flex-col items-center gap-14 overflow-hidden pt-28 lg:pt-32">
       <div className="container space-y-3 text-center">
-        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">Help shape v0.3.1</h2>
+        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">Help shape the standard</h2>
         <p className="text-muted-foreground mx-auto max-w-xl leading-snug text-balance">
-          Next up: harnesses for students, with a guardian approving requests alongside them.
-          Read the proposal, then tell us what&apos;s missing in a GitHub issue.
+          Read the v0.3 specification, then tell us what&apos;s missing in a GitHub issue.
         </p>
         <div>
           <Button size="lg" className="mt-4 shadow-md" asChild>
-            <a href={links.studentsProposal}>Read the v0.3.1 proposal</a>
+            <a href={links.proposal}>Read the v0.3 spec</a>
           </Button>
         </div>
       </div>
@@ -57,9 +55,9 @@ export function Footer() {
             <a href={links.license} className="underline underline-offset-4">
               Apache License 2.0
             </a>{" "}
-            and stewarded by{" "}
-            <a href={links.guidebeam} className="underline underline-offset-4">
-              Guidebeam
+            and maintained independently by{" "}
+            <a href={links.maintainer} className="underline underline-offset-4">
+              Adnan Lodhi
             </a>
             .
           </p>

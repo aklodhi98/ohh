@@ -23,6 +23,6 @@ If you run a v0.2 harness, treat everything in it as public, and migrate it to v
 
 ## Reporting a vulnerability
 
-Report security problems in the specification, schema or site privately through [GitHub's private vulnerability reporting](https://github.com/Guidebeamai/ohh/security/advisories/new). Please don't open a public issue for them.
+Report security problems in the specification, schema or site privately through [GitHub's private vulnerability reporting](https://github.com/aklodhi98/ohh/security/advisories/new). Please don't open a public issue for them.
 
 We aim to acknowledge reports within five working days.

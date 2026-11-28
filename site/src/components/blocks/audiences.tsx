@@ -16,10 +16,6 @@ const groups = [
         detail: "One record of roles you want and evidence of what you can do, readable by any platform.",
       },
       { name: "Employees", detail: "A portable record that stays yours when you change jobs." },
-      {
-        name: "Students, from v0.3.1",
-        detail: "With stricter rules: no public file by default, never indexed, and a guardian approves alongside the student.",
-      },
     ],
   },
   {
@@ -40,7 +36,7 @@ const groups = [
       },
       {
         name: "Hosts",
-        detail: "Schools, career services and employers can host harnesses for many people, one address each.",
+        detail: "Career services, platforms and employers can host harnesses for many people, one address each.",
       },
     ],
   },

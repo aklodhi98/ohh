@@ -5,7 +5,6 @@
 > **Created:** 2026-10-30
 > **Builds on:** [v0.3](v0.3-access-and-provenance.md) (organisation harnesses, requester declarations, delegates) and v0.4 (verifiable claims)
 > **Target:** v0.5, if accepted
-> **Tracking:** Guidebeam Linear GUI-515
 
 ## Summary
 
@@ -43,7 +42,7 @@ The way two people sensibly get to know each other: a little at a time, each ste
 - **Matching or ranking.** OHH still never scores people or organisations.
 - **A marketplace or directory.** OHH remains a specification; where agents find each other is up to them.
 - **Agents as hireable entities.** That's the separate [agent entities proposal](agent-entities.md).
-- **Minors.** Exchanges between agents are for adults only, at least until the student rules in v0.3.1 have been in use.
+- **Minors.** Exchanges between agents are for adults only, like every harness.
 
 ## Anti-goals (failure even if it works)
 

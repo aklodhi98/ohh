@@ -4,7 +4,9 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
-- Proposal for v0.3.1, students and guardian approval (`docs/proposals/v0.3.1-students.md`). Hosts decide how guardians are verified, and every receipt records the method. One guardian's approval is enough, and a school's access to its own records stays outside the harness.
+- The v0.3.1 students proposal (`docs/proposals/v0.3.1-students.md`) is withdrawn. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records.
+- The project moved back to its author's GitHub account and is no longer stewarded by Guidebeam. It is maintained independently by Adnan Lodhi. Repository links now point to `github.com/aklodhi98/ohh`.
+- The v0.3 proposal no longer names a company in its provenance example or links to an internal tracker.
 - Early draft proposal for two-way trust between agents (`docs/proposals/agent-mediated-trust.md`): staged disclosure in both directions, with conditions, exchanges and rules for agents. Targeted at v0.5.
 
 ## 0.3.0 — 2026-11-28

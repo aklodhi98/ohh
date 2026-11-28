@@ -6,12 +6,16 @@
   "known_limitations": [
     "v0.2 harnesses (previous release) serve every section from one public file, so sections marked permissioned or private are readable by anyone.",
     "Attested claims name who attested them but can't be verified cryptographically until v0.4.",
-    "Students and minors are not supported until v0.3.1."
+    "Harnesses are for people aged 18 or over. OHH isn't designed for school students' records."
   ],
   "licence": "Apache-2.0",
   "description": "An open, privacy-first specification for publishing hireable professional identity — for humans and AI agents.",
   "website": "https://openhiringharness.org/",
-  "repository": "https://github.com/Guidebeamai/ohh",
+  "repository": "https://github.com/aklodhi98/ohh",
+  "maintainer": {
+    "name": "Adnan Lodhi",
+    "url": "https://github.com/aklodhi98"
+  },
   "schema": {
     "version": "0.3.0",
     "url": "https://openhiringharness.org/schema/open-hiring-harness.v0.3.schema.json",
@@ -107,37 +111,32 @@
   "docs": [
     {
       "title": "Access walkthrough",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/access-walkthrough.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/access-walkthrough.md",
       "description": "One request end to end: permission ticket, purpose claim, owner approval, token and section read"
     },
     {
       "title": "MCP Interface",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/mcp-interface.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/mcp-interface.md",
       "description": "The optional MCP surface for the owner's own apps"
     },
     {
       "title": "Consent Log",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/consent-log.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/consent-log.md",
       "description": "The receipts a host keeps for every grant, refusal and revocation; never published"
     },
     {
       "title": "v0.3 proposal: protected access, provenance and profile kinds",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3-access-and-provenance.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/proposals/v0.3-access-and-provenance.md",
       "description": "Accepted; the normative text for v0.3.0. Protected sections over OAuth (UMA 2.0), provenance on every claim, profile kinds, organisation harnesses and a delegate role"
     },
     {
-      "title": "v0.3.1 proposal: students and guardian approval",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/v0.3.1-students.md",
-      "description": "Proposed. Adds a student profile kind: no public data, never indexed, and approval from both the student and a guardian for every grant of a minor's data"
-    },
-    {
       "title": "Two-way trust between agents",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/agent-mediated-trust.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/proposals/agent-mediated-trust.md",
       "description": "Early draft. Agents on both sides of hiring reveal more in stages, each unlocked by what the other side has shown"
     },
     {
       "title": "Agent Entities",
-      "url": "https://github.com/Guidebeamai/ohh/blob/main/docs/proposals/agent-entities.md",
+      "url": "https://github.com/aklodhi98/ohh/blob/main/docs/proposals/agent-entities.md",
       "description": "Proposal for AI agents as hireable entities (delegated and autonomous)"
     }
   ],

@@ -1,11 +1,10 @@
-const repo = "https://github.com/Guidebeamai/ohh";
+const repo = "https://github.com/aklodhi98/ohh";
 const site = "https://openhiringharness.org";
 
 export const links = {
   site,
   repo,
   proposal: `${repo}/blob/main/docs/proposals/v0.3-access-and-provenance.md`,
-  studentsProposal: `${repo}/blob/main/docs/proposals/v0.3.1-students.md`,
   agentProposal: `${repo}/blob/main/docs/proposals/agent-entities.md`,
   agentTrust: `${repo}/blob/main/docs/proposals/agent-mediated-trust.md`,
   security: `${repo}/blob/main/SECURITY.md`,
@@ -20,5 +19,5 @@ export const links = {
   example: `${site}/examples/v0.3/independent.published.json`,
   walkthrough: `${repo}/blob/main/docs/access-walkthrough.md`,
   llms: `${site}/llms.txt`,
-  guidebeam: "https://guidebeam.com",
+  maintainer: "https://github.com/aklodhi98",
 };

@@ -22,9 +22,9 @@ const questions = [
     ),
   },
   {
-    question: "Do I need Guidebeam to use a harness?",
+    question: "Do I need a particular company's software to use a harness?",
     answer:
-      "No. The specification is open under the Apache License 2.0, and nothing in it needs Guidebeam's software or accounts. Guidebeam stewards the standard and runs this site.",
+      "No. The specification is open under the Apache License 2.0, and nothing in it needs any one company's software or accounts. It is maintained independently, and no company owns or sponsors it.",
   },
   {
     question: "Does OHH score or rank people?",
@@ -39,7 +39,7 @@ const questions = [
   {
     question: "Can students have a harness?",
     answer:
-      "That's planned for v0.3.1, with stricter rules: no public file by default, never indexed, and a guardian approves requests alongside the student.",
+      "No. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records. Those belong with the schools responsible for them.",
   },
   {
     question: "How are changes to the specification decided?",

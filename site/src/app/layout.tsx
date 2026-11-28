@@ -43,8 +43,7 @@ export const metadata: Metadata = {
     "portable reputation",
     "MCP",
   ],
-  authors: [{ name: "Guidebeam", url: links.guidebeam }],
-  publisher: "Guidebeam",
+  authors: [{ name: "Adnan Lodhi", url: links.maintainer }],
   openGraph: {
     title: "Open Hiring Harness",
     description: "Publish what you do once. Share the rest only when you approve.",
@@ -67,12 +66,11 @@ const structuredData = {
   description:
     "An open specification for publishing a professional profile that platforms and AI assistants can read, with private sections released only on the owner's approval.",
   url: `${links.site}/`,
-  version: "0.2.0",
+  version: "0.3.0",
   license: "https://www.apache.org/licenses/LICENSE-2.0",
   codeRepository: links.repo,
   programmingLanguage: "JSON Schema",
-  author: { "@type": "Organization", name: "Guidebeam", url: links.guidebeam },
-  publisher: { "@type": "Organization", name: "Guidebeam", url: links.guidebeam },
+  author: { "@type": "Person", name: "Adnan Lodhi", url: links.maintainer },
 };
 
 export default function RootLayout({

@@ -291,7 +291,7 @@ The published file contains your public sections and your policies, plus an `acc
   - [`access-walkthrough.md`](docs/access-walkthrough.md) — one request, end to end
   - [`consent-log.md`](docs/consent-log.md) — the receipts a host keeps
   - [`mcp-interface.md`](docs/mcp-interface.md) — the optional MCP surface for the owner's own apps
-  - [`proposals/`](docs/proposals/) — the accepted v0.3 proposal (the normative text for v0.3), v0.3.1 students, and later proposals
+  - [`proposals/`](docs/proposals/) — the accepted v0.3 proposal (the normative text for v0.3), and later proposals
 
 - `scripts/`
   - `migrate-0.2-to-0.3.mjs` — turns a v0.2 harness into a v0.3 published file and a protected sections file
@@ -302,7 +302,8 @@ The published file contains your public sections and your policies, plus an `acc
 ## Versioning & status
 
 - **Current version:** v0.3.0. The normative text is the [accepted v0.3 proposal](docs/proposals/v0.3-access-and-provenance.md), with the schemas.
-- **Next:** v0.3.1, [students and guardian approval](docs/proposals/v0.3.1-students.md)
+- **Next:** v0.4, verifiable claims
+- **Age:** harnesses are for people aged 18 or over. OHH isn't designed for school students' records.
 - **Status:** experimental. Breaking changes are still possible before 1.0. How they're decided is in [GOVERNANCE.md](GOVERNANCE.md).
 - **v0.2:** its schema and examples stay published, but v0.2 does not protect `permissioned` or `private` sections
 - **Changes:** see [CHANGELOG.md](CHANGELOG.md)
@@ -348,7 +349,7 @@ If you've ever thought *"My agent should be able to find work on its own"* — t
 
 ## Contributing
 
-This is an open standards project, stewarded by [Guidebeam](https://guidebeam.com). See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
+This is an independent open standards project, maintained by [Adnan Lodhi](https://github.com/aklodhi98). See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
 
 Contributions are welcome in the form of:
 - schema improvements
