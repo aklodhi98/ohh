@@ -1,36 +1,53 @@
-// Checks that the schema compiles in strict mode, every example harness is
-// valid, and every fixture in tests/invalid/ is rejected.
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
-import { readdirSync, readFileSync } from 'node:fs';
+// Checks that every schema compiles in strict mode, every example is valid,
+// and every fixture in an *invalid* folder is rejected by its schema.
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadValidators, readJson, root } from './lib/schemas.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
-const readJson = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
-
-const ajv = new Ajv2020({ allErrors: true, strict: true });
-addFormats(ajv);
-const validate = ajv.compile(readJson('schema/open-hiring-harness.v0.2.schema.json'));
+const validators = loadValidators();
+const { ajv } = validators;
 
 let failures = 0;
 const fail = (message) => {
   failures += 1;
   console.error(`FAIL ${message}`);
 };
+const jsonFiles = (dir) =>
+  existsSync(join(root, dir))
+    ? readdirSync(join(root, dir)).filter((f) => f.endsWith('.json')).sort().map((f) => `${dir}/${f}`)
+    : [];
+const errors = (validate) => ajv.errorsText(validate.errors, { separator: '\n  ' });
 
-for (const file of readdirSync(join(root, 'examples')).filter((f) => f.endsWith('.json'))) {
-  const data = readJson(`examples/${file}`);
-  if (!file.startsWith('harness.')) {
-    console.log(`ok   examples/${file} (parsed; no schema yet)`);
+// Each check names a validator, the files it must accept, and the files it must reject.
+const checks = [
+  {
+    label: 'v0.2',
+    validator: validators.v02,
+    valid: ['examples/harness.v0.2.example.json'],
+    invalid: jsonFiles('tests/v0.2/invalid'),
+  },
+];
+
+for (const { label, validator, valid = [], invalid = [], prepare = (d) => d } of checks) {
+  if (!validator) {
+    console.log(`skip ${label} (no schema yet)`);
     continue;
   }
-  if (validate(data)) console.log(`ok   examples/${file}`);
-  else fail(`examples/${file} should be valid:\n${ajv.errorsText(validate.errors, { separator: '\n  ' })}`);
-}
-
-for (const file of readdirSync(join(root, 'tests/invalid')).filter((f) => f.endsWith('.json'))) {
-  if (validate(readJson(`tests/invalid/${file}`))) fail(`tests/invalid/${file} should be rejected`);
-  else console.log(`ok   tests/invalid/${file} rejected`);
+  for (const file of valid) {
+    let data;
+    try {
+      data = prepare(readJson(file), file);
+    } catch (error) {
+      fail(`${file} (${label}): ${error.message}`);
+      continue;
+    }
+    if (validator(data)) console.log(`ok   ${file} (${label})`);
+    else fail(`${file} should be valid (${label}):\n  ${errors(validator)}`);
+  }
+  for (const file of invalid) {
+    if (validator(readJson(file))) fail(`${file} should be rejected (${label})`);
+    else console.log(`ok   ${file} rejected (${label})`);
+  }
 }
 
 if (failures > 0) {

@@ -16,7 +16,7 @@ Larger changes, and anything that breaks existing harnesses, start as a proposal
 
 - Keep the schema valid under Ajv strict mode.
 - Update `examples/` so they show the change.
-- Add a file to `tests/invalid/` for each new rule, containing a harness the rule must reject.
+- Add a file for each new rule, containing a document the rule must reject. Fixtures live in `tests/<version>/<kind>-invalid/`, for example `tests/v0.3/published-invalid/`, and the v0.2 ones in `tests/v0.2/invalid/`.
 - Run the checks:
 
   ```bash
