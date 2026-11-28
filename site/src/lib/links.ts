@@ -16,8 +16,9 @@ export const links = {
   contributing: `${repo}/blob/main/CONTRIBUTING.md`,
   license: `${repo}/blob/main/LICENSE`,
   issues: `${repo}/issues`,
-  schema: `${site}/schema/open-hiring-harness.v0.2.schema.json`,
-  example: `${site}/examples/harness.v0.2.example.json`,
+  schema: `${site}/schema/open-hiring-harness.v0.3.schema.json`,
+  example: `${site}/examples/v0.3/independent.published.json`,
+  walkthrough: `${repo}/blob/main/docs/access-walkthrough.md`,
   llms: `${site}/llms.txt`,
   guidebeam: "https://guidebeam.com",
 };

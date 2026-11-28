@@ -3,13 +3,14 @@ import { ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/links";
 
 const resources = [
-  { title: "v0.3 proposal", description: "Protected access, provenance and profile kinds", href: links.proposal },
+  { title: "v0.3 specification", description: "The accepted proposal: protected access, provenance and profile kinds", href: links.proposal },
   {
-    title: "v0.2 JSON Schema",
+    title: "v0.3 JSON Schema",
     description: "The current release, draft 2020-12",
     href: links.schema,
   },
-  { title: "v0.2 example harness", description: "A complete, valid harness", href: links.example },
+  { title: "v0.3 example harness", description: "A published harness; its protected sections sit beside it", href: links.example },
+  { title: "Access walkthrough", description: "One request, from permission ticket to section read", href: links.walkthrough },
   { title: "README", description: "Concepts, discovery and design principles", href: links.readme },
   { title: "MCP interface", description: "How AI assistants connect", href: links.mcp },
   { title: "Governance", description: "How changes are decided", href: links.governance },

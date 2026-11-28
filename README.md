@@ -2,8 +2,10 @@
 
 **Own your professional identity. Let platforms and AI agents come to you.**
 
-> [!WARNING]
-> **v0.2 does not keep anything private.** The harness is one file served publicly at `/.well-known/hiring-harness.json`, so every section in it can be read by anyone, including sections marked `permissioned` or `private`. Until v0.3 separates public and protected data, put only information you are happy to publish in a live harness: no rates, private availability or endorsements you haven't cleared for public view. See [SECURITY.md](SECURITY.md).
+> [!IMPORTANT]
+> **v0.3 keeps non-public sections off the public file.** The published harness holds only what you mark `public`. Everything else is served from a protected address, and a requester reaches it only with a grant you (or your rules) approved. See the [access walkthrough](docs/access-walkthrough.md).
+>
+> **v0.2 harnesses still publish everything,** including sections marked `permissioned` or `private`. If you run one, migrate it with `scripts/migrate-0.2-to-0.3.mjs`. See [SECURITY.md](SECURITY.md).
 
 The Open Hiring Harness is an open, privacy-first specification for publishing a *hireable professional identity* that can be consumed by platforms, marketplaces, recruiters, and AI agents — without locking individuals into proprietary systems.
 
@@ -98,7 +100,7 @@ Information is revealed *only when necessary*.
 
 ### 3. Consent is explicit and auditable
 
-Access to sensitive data and actions is granted via **consent receipts**:
+Access to sensitive data is granted through OAuth, one grant at a time, and every grant, refusal and revocation is recorded in a **consent receipt**. Grants are:
 - scoped (what can be accessed)
 - time-bound (how long)
 - purpose-limited (why)
@@ -164,7 +166,7 @@ Your delegate is an AI agent that sits at your front door. It's declared in your
 
 A recruiting platform's agent discovers your harness at `/.well-known/hiring-harness.json`. It reads your public profile: data engineering, Python and Spark, available 20 hours a week. Good fit. It wants your rates.
 
-Your delegate handles the consent flow. The recruiter's agent identifies itself, states its purpose ("evaluating fit for a 3-month data pipeline build"), and requests the `read:rates` scope. Your delegate checks: is this within the pre-approved parameters? Yes — it's a recognised platform, the purpose is clear, and the scope is standard. It issues a time-boxed consent receipt and shares your rates.
+Your delegate handles the consent flow. The recruiter's agent identifies itself, states its purpose ("evaluating fit for a 3-month data pipeline build"), and requests the `ohh:rates.read` scope. Your delegate checks: is this within the pre-approved parameters? Yes — it's a recognised platform, the purpose is clear, and the scope is standard. It approves a time-boxed grant, and the recruiter's agent reads your rates.
 
 The recruiter's agent comes back with a quote request: "Can you do a 4-week engagement starting March 15, 20 hours/week, focused on pipeline migration?" Your delegate checks your availability, confirms no blackout conflicts, calculates the quote against your rate rules (standard rate, no urgency surcharge), and responds: "$9,600 AUD, subject to scoping call."
 
@@ -254,11 +256,13 @@ v0.3 lays the foundations: organisations can publish harnesses, agents must say 
 
 ## Hosting & discovery
 
-Your harness is self-hosted at a well-known URL on your own domain:
+A harness is identified by its URL. If you have your own domain, publish it at the well-known path:
 
 ```
 https://yourdomain.com/.well-known/hiring-harness.json
 ```
+
+A host can serve many people, one URL each, for example `https://host.example/h/{handle}/hiring-harness.json`. A harness may also have no published file at all, and be reachable only by requesters the host already lets in.
 
 Discovery can work via:
 
@@ -267,35 +271,40 @@ Discovery can work via:
 - **Link header or meta tag** — `<link rel="hiring-harness" href="...">`
 - **Opt-in directories** — registries that index harnesses (use with caution to avoid re-centralisation)
 
-The harness file contains your profile, offer, and policies. Consent receipts (grants you've issued) are stored separately in a consent log to keep transactional data apart from your identity.
+The published file contains your public sections and your policies, plus an `access` block naming the protected resource that serves the rest. Consent receipts are kept by your host and never published.
 
 ---
 
 ## What's in this repository
 
+- `schema/open-hiring-harness.v0.3.schema.json`
+  The harness schema. The root validates a published harness; `#/$defs/ResolvedHarness` validates a harness merged with its protected sections.
+- `schema/purpose-claim.v0.3.schema.json` and `schema/consent-log.v0.3.schema.json`
+  The claim a requester pushes when it asks for access, and the receipts a host keeps.
 - `schema/open-hiring-harness.v0.2.schema.json`
-  The formal JSON Schema specification
+  The previous version, unchanged.
 
-- `examples/harness.v0.2.example.json`
-  A complete, valid example harness
+- `examples/v0.3/`
+  A published harness and its protected sections for each of `independent`, `job_seeker`, `employee` and `employer`, plus a purpose claim and a consent log. The v0.2 examples are still in `examples/`.
 
 - `docs/`
-  Design notes, rationale, and future extensions
-  - `mcp-interface.md` — AI agent integration via MCP
-  - `consent-log.md` — how consent receipts are stored and managed
-  - `proposals/agent-entities.md` — proposal for AI agents as hireable entities (delegated and autonomous)
+  - [`access-walkthrough.md`](docs/access-walkthrough.md) — one request, end to end
+  - [`consent-log.md`](docs/consent-log.md) — the receipts a host keeps
+  - [`mcp-interface.md`](docs/mcp-interface.md) — the optional MCP surface for the owner's own apps
+  - [`proposals/`](docs/proposals/) — the accepted v0.3 proposal (the normative text for v0.3), v0.3.1 students, and later proposals
 
-- `scripts/validate.mjs` and `tests/invalid/`
-  Schema checks run in CI: the example must validate, and every file in `tests/invalid/` must be rejected (`npm test`)
+- `scripts/`
+  - `migrate-0.2-to-0.3.mjs` — turns a v0.2 harness into a v0.3 published file and a protected sections file
+  - `validate.mjs` — schema checks run in CI (`npm test`): every example must validate, and every file in a `tests/**/…-invalid/` folder must be rejected
 
 ---
 
 ## Versioning & status
 
-- **Current version:** v0.2.0
-- **Status:** experimental / exploratory
-- **Stability:** schema may change; breaking changes are expected
-- **Known limitation:** permissioned and private sections are not protected in v0.2 (see the warning above)
+- **Current version:** v0.3.0. The normative text is the [accepted v0.3 proposal](docs/proposals/v0.3-access-and-provenance.md), with the schemas.
+- **Next:** v0.3.1, [students and guardian approval](docs/proposals/v0.3.1-students.md)
+- **Status:** experimental. Breaking changes are still possible before 1.0. How they're decided is in [GOVERNANCE.md](GOVERNANCE.md).
+- **v0.2:** its schema and examples stay published, but v0.2 does not protect `permissioned` or `private` sections
 - **Changes:** see [CHANGELOG.md](CHANGELOG.md)
 
 This project is intentionally conservative in scope for early versions.

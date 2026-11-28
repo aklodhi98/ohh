@@ -19,14 +19,14 @@ export function Footer() {
   return (
     <footer className="flex flex-col items-center gap-14 overflow-hidden pt-28 lg:pt-32">
       <div className="container space-y-3 text-center">
-        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">Help shape v0.3</h2>
+        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">Help shape v0.3.1</h2>
         <p className="text-muted-foreground mx-auto max-w-xl leading-snug text-balance">
-          The proposal is open for comment. Read it, then tell us what&apos;s missing in a
-          GitHub issue.
+          Next up: harnesses for students, with a guardian approving requests alongside them.
+          Read the proposal, then tell us what&apos;s missing in a GitHub issue.
         </p>
         <div>
           <Button size="lg" className="mt-4 shadow-md" asChild>
-            <a href={links.proposal}>Read the v0.3 proposal</a>
+            <a href={links.studentsProposal}>Read the v0.3.1 proposal</a>
           </Button>
         </div>
       </div>

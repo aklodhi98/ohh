@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils";
 const stages = [
   {
     version: "v0.2",
-    state: "Current",
+    state: "Previous",
     title: "The format and how to find it",
     description:
       "The schema, discovery at a well-known address, and the consent model later versions build on.",
   },
   {
     version: "v0.3",
-    state: "Accepted, being built",
+    state: "Current",
     title: "Protected access, provenance and profile kinds",
     description:
       "Public and protected parts, access through OAuth, a source on every claim, and room for job seekers, employees and employers. Agents must say who they act for.",
-    link: { label: "Read the proposal", href: links.proposal },
+    link: { label: "Read the spec", href: links.proposal },
   },
   {
     version: "v0.3.1",

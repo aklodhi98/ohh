@@ -8,11 +8,12 @@ import { links } from "@/lib/links";
 
 const questions = [
   {
-    question: "Can I keep some sections private today?",
+    question: "Can I keep some sections private?",
     answer: (
       <>
-        Protected sections arrive in v0.3. The current release publishes a harness as a
-        single file, so for now include only what you&apos;re happy for anyone to read.{" "}
+        Yes, from v0.3. The published file holds only the sections you mark public. The rest
+        is served from a protected address, one approved request at a time. A harness still on
+        v0.2 publishes everything, so migrate it first.{" "}
         <a href={links.security} className="text-foreground underline underline-offset-4">
           Read the details
         </a>

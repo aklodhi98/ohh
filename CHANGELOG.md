@@ -4,14 +4,49 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
-- The v0.3 proposal is accepted (28 November 2026). The comment period drew no comments. The schema and other deliverables follow.
 - Proposal for v0.3.1, students and guardian approval (`docs/proposals/v0.3.1-students.md`). Hosts decide how guardians are verified, and every receipt records the method.
-- `GOVERNANCE.md`: while there are no independent implementers, the maintainer decides changes directly. Breaking changes are still written up as proposals and announced in an issue. A 14-day comment period applies once someone other than Guidebeam announces they are building a host or consumer.
-- v0.3 proposal: protected access, claim provenance and profile kinds (`docs/proposals/v0.3-access-and-provenance.md`). Students deferred to v0.3.1. Open for comment from 30 October to 13 November 2026 in issue #1.
-- The site is rewritten around the v0.3 direction: an interactive example of a harness read by anyone and by an approved recruiter, how access works, provenance, who it's for, a roadmap, questions, light and dark themes, and a mobile layout. It is now a Next.js static export in `site/`, built on the Mainline template (MIT + Commons Clause, see `site/LICENSE`), and the deploy builds it before publishing.
-- `llms.txt` is rewritten to separate what v0.2 does from what v0.3 proposes, and no longer describes agent entity types as supported.
-- The v0.3 proposal adds foundations for hiring between AI agents: organisation harnesses (`employer`, `recruiter`), requester declarations in the purpose claim (`requester_type`, `is_agent`, `on_behalf_of`, `client`) with confirmation through `access.authorized_requesters`, a delegate role with the scope `ohh:grants.manage` that can never release private sections or contact details, separate availability scopes, and a redefined consent receipt.
 - Early draft proposal for two-way trust between agents (`docs/proposals/agent-mediated-trust.md`): staged disclosure in both directions, with conditions, exchanges and rules for agents. Targeted at v0.5.
+
+## 0.3.0 — 2026-11-28
+
+Breaking. v0.2 harnesses need migrating; `scripts/migrate-0.2-to-0.3.mjs` does it. The v0.2 schema and examples stay published unchanged. The normative text is the accepted proposal, `docs/proposals/v0.3-access-and-provenance.md` (accepted 28 November 2026 after a comment period that drew no comments).
+
+### Added
+
+- `schema/open-hiring-harness.v0.3.schema.json`, with two entry points. The root validates a published harness, and `#/$defs/ResolvedHarness` validates a harness merged with its protected sections, where the requirements for each profile kind are checked.
+- **Published and protected surfaces.** A `permissioned` or `private` section in the published file has no `data`, only `href` and `scopes_required`. The schema rejects non-public data inline, at any depth.
+- **`access` block** naming the protected resource and its RFC 9728 metadata, required whenever any section is non-public. Organisations can list `authorized_requesters`.
+- **`entity_type`** (`individual`, `organization`) and **`profile.kind`** (`independent`, `job_seeker`, `employee`, `employer`, `recruiter`). Organisations have their own identity fields (`legal_name`, `domain`, `accountable_contact`, `registrations`) and can use `identity`, `proof` and `reputation`.
+- **`provenance`** on every skill, case study, reputation claim, endorsement, registration and career-fit item: `self_declared`, `assessed`, `first_party`, `attested` or `inferred`.
+- **`codes`** on skills, roles and target occupations (O*NET-SOC, ESCO, ANZSCO, OSCA, ISCO-08 or `x-`).
+- **`career_fit`** section: RIASEC interests, work values and target occupations.
+- **The `ohh:` scope vocabulary**, one read scope per section. `ohh:grants.manage` is for delegates only. Action scopes are reserved.
+- `schema/purpose-claim.v0.3.schema.json` for the claim a requester pushes with the UMA grant, and `schema/consent-log.v0.3.schema.json` for receipts.
+- Examples in `examples/v0.3/`: a published harness and protected sections for each of `independent`, `job_seeker`, `employee` (with a protected identity) and `employer`, plus a purpose claim and a consent log.
+- `scripts/migrate-0.2-to-0.3.mjs`, which never writes non-public data into the published output.
+- `docs/access-walkthrough.md`: one request, end to end.
+- Failing fixtures for every new rule in `tests/v0.3/`, and `node:test` suites for the resolver and the migration, all run by `npm test`.
+
+### Changed
+
+- `identity` and `offer` are now envelopes. `offer.roles` items are objects (`{ "name", "codes" }`).
+- `offer` and `availability` are optional, except where a profile kind requires them. `availability` and `reputation` each need at least one of their two envelopes.
+- Scopes such as `read:rates` become `ohh:rates.read`.
+- Endorsements record who vouched for them in `provenance` (`attested` + `issuer`), replacing `issuer.verification`.
+- Consent receipts are redefined: `outcome`, `grant_id`, requester domain and verification, the purpose claim fields, `on_behalf_of_confirmed`, `sections` and `decided_by`.
+- `docs/consent-log.md` and `docs/mcp-interface.md` are rewritten for v0.3. MCP is an optional surface for the owner's own apps.
+- Discovery: a harness is identified by its URL, so one host can serve many people.
+- v0.2 fixtures moved to `tests/v0.2/invalid/`.
+
+### Removed
+
+- `consent.log_location`, `consent.receipt_format`, `consent.revocation`, the top-level `consent_receipts` array, the public consent log path and the `harness://` scheme.
+
+### Project
+
+- `GOVERNANCE.md`: while there are no independent implementers, the maintainer decides changes directly. Breaking changes are still written up as proposals and announced in an issue. A 14-day comment period applies once someone other than Guidebeam announces they are building a host or consumer.
+- The site is rebuilt as a Next.js static export in `site/`, on the Mainline template (MIT + Commons Clause, see `site/LICENSE`). It has an interactive example of a harness read by anyone and by an approved recruiter, how access works, provenance, who it's for, a roadmap, questions, light and dark themes, and a mobile layout. The deploy builds it before publishing.
+- `llms.txt` and `spec.json` describe v0.3.0 as the current release.
 
 ## 2026-10-29 — repository clean-up
 
