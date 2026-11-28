@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { migrate } from '../scripts/lib/migrate.mjs';
+import { resolveHarness } from '../scripts/lib/resolve.mjs';
+import { loadValidators, readJson } from '../scripts/lib/schemas.mjs';
+
+const baseUrl = 'https://harness.example.com/h/adnanlodhi';
+const v02 = readJson('examples/harness.v0.2.example.json');
+const v = loadValidators();
+const run = (input = v02) => migrate(structuredClone(input), { baseUrl });
+const valid = (validator, data) => assert.ok(validator(data), v.ajv.errorsText(validator.errors));
+
+test('published output validates', () => {
+  valid(v.published, run().published);
+});
+
+test('resolved output validates', () => {
+  const { published, protected: protectedFile } = run();
+  valid(v.resolved, resolveHarness(published, protectedFile));
+});
+
+test('no non-public value reaches the published file', () => {
+  const text = JSON.stringify(run().published);
+  for (const secret of ['1200', 'Family travel', 'rapidly clarified the service model', 'https://aklodhi.com/contact']) {
+    assert.ok(!text.includes(secret), `published file contains ${secret}`);
+  }
+});
+
+test('non-public data survives intact', () => {
+  const { published, protected: protectedFile } = run();
+  assert.deepEqual(resolveHarness(published, protectedFile).offer.data.rates.data, v02.offer.rates.data);
+});
+
+test('scopes are renamed', () => {
+  assert.deepEqual(run().published.offer.data.rates.scopes_required, ['ohh:rates.read']);
+});
+
+test('endorsements become attested', () => {
+  const { published, protected: protectedFile } = run();
+  const [endorsement] = resolveHarness(published, protectedFile).reputation.redacted.data.endorsements;
+  assert.deepEqual(endorsement.provenance, {
+    source: 'attested',
+    issuer: { name: 'Gov Agency (redacted)' },
+    method: 'email_domain: redacted.gov.au',
+    observed_at: '2025-11-02',
+  });
+  assert.equal(endorsement.issuer.verification, undefined);
+});
+
+test('skills and claims become self_declared', () => {
+  const { published, protected: protectedFile } = run();
+  const resolved = resolveHarness(published, protectedFile);
+  for (const skill of resolved.offer.data.skills) assert.deepEqual(skill.provenance, { source: 'self_declared' });
+  for (const claim of resolved.reputation.redacted.data.claims) assert.deepEqual(claim.provenance, { source: 'self_declared' });
+});
+
+test('roles become objects', () => {
+  assert.deepEqual(run().published.offer.data.roles, [
+    { name: 'UX Designer' },
+    { name: 'Service Designer' },
+    { name: 'UX Design Assurance' },
+  ]);
+});
+
+test('v0.2-only fields are dropped', () => {
+  const input = structuredClone(v02);
+  input.consent_receipts = [];
+  const { published, warnings } = run(input);
+  for (const key of ['log_location', 'revocation', 'receipt_format']) assert.equal(published.consent[key], undefined);
+  assert.equal(published.consent_receipts, undefined);
+  assert.ok(warnings.some((w) => w.includes('consent_receipts')));
+});
+
+test('handles a sparse v0.2 harness', () => {
+  const input = structuredClone(v02);
+  delete input.proof;
+  delete input.reputation;
+  const { published, protected: protectedFile } = run(input);
+  valid(v.published, published);
+  valid(v.resolved, resolveHarness(published, protectedFile));
+});
+
+test('keeps a public rates section inline', () => {
+  const input = structuredClone(v02);
+  input.offer.rates.visibility = 'public';
+  const { rates } = run(input).published.offer.data;
+  assert.deepEqual(rates.data, v02.offer.rates.data);
+  assert.equal(rates.href, undefined);
+});
+
+test('rejects a non-https base URL', () => {
+  assert.throws(() => migrate(structuredClone(v02), { baseUrl: 'http://harness.example.com/h/x' }), /https/);
+});

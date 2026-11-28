@@ -1,0 +1,108 @@
+// Migrates a v0.2 harness to v0.3: a published harness that holds only public
+// data, plus a protected sections file holding everything else. Non-public data
+// is never written into the published output.
+
+export const SCOPES = {
+  identity: 'ohh:identity.read',
+  'identity.contact': 'ohh:contact.read',
+  offer: 'ohh:offer.read',
+  'offer.rates': 'ohh:rates.read',
+  'availability.summary': 'ohh:availability.summary.read',
+  'availability.detail': 'ohh:availability.detail.read',
+  proof: 'ohh:proof.read',
+  'reputation.redacted': 'ohh:reputation.read',
+  'reputation.full': 'ohh:reputation.full.read',
+  career_fit: 'ohh:career_fit.read',
+};
+
+const SELF_DECLARED = Object.freeze({ source: 'self_declared' });
+const selfDeclared = (items = []) => items.map((item) => ({ ...item, provenance: { ...SELF_DECLARED } }));
+
+function endorsement({ issuer, ...rest }) {
+  const { verification, ...issuerRest } = issuer;
+  const provenance = { source: 'attested', issuer: { name: issuerRest.org || issuerRest.name } };
+  if (verification && verification.method && verification.method !== 'none') {
+    provenance.method = verification.proof ? `${verification.method}: ${verification.proof}` : verification.method;
+  }
+  if (rest.issued_at) provenance.observed_at = rest.issued_at.slice(0, 10);
+  return { ...rest, issuer: issuerRest, provenance };
+}
+
+const reputationData = (data = {}) => ({
+  ...data,
+  endorsements: (data.endorsements ?? []).map(endorsement),
+  claims: selfDeclared(data.claims),
+});
+
+export function migrate(v02, { baseUrl }) {
+  const base = new URL(baseUrl);
+  if (base.protocol !== 'https:') throw new Error(`baseUrl must use https: ${baseUrl}`);
+  const resource = baseUrl.replace(/\/$/, '');
+  const warnings = [];
+  const sections = {};
+  let hasProtected = false;
+
+  // Converts a v0.2 envelope: public stays inline, anything else becomes a reference.
+  const envelope = (env, name, mapData = (d) => d) => {
+    const { visibility, cache_ttl_minutes: ttl, data } = env;
+    const ttlField = ttl === undefined ? {} : { cache_ttl_minutes: ttl };
+    if (visibility === 'public') return { visibility, ...ttlField, data: mapData(data) };
+    hasProtected = true;
+    const ref = { visibility, ...ttlField, href: `${resource}/sections/${name}`, scopes_required: [SCOPES[name]] };
+    sections[ref.href] = { ...ref, data: mapData(data) };
+    return ref;
+  };
+
+  const { contact, ...identityData } = v02.identity;
+  const { rates, roles, skills, ...offerData } = v02.offer;
+
+  const published = {
+    version: '0.3.0',
+    entity_type: 'individual',
+    profile: { kind: 'independent' },
+    identity: {
+      visibility: 'public',
+      data: { ...identityData, ...(contact ? { contact: envelope(contact, 'identity.contact') } : {}) },
+    },
+    offer: {
+      visibility: 'public',
+      data: {
+        ...(roles ? { roles: roles.map((name) => ({ name })) } : {}),
+        ...(skills ? { skills: selfDeclared(skills) } : {}),
+        ...offerData,
+        ...(rates ? { rates: envelope(rates, 'offer.rates') } : {}),
+      },
+    },
+  };
+
+  if (v02.availability) {
+    published.availability = {};
+    if (v02.availability.summary) published.availability.summary = envelope(v02.availability.summary, 'availability.summary');
+    if (v02.availability.detail) published.availability.detail = envelope(v02.availability.detail, 'availability.detail');
+  }
+  if (v02.proof) {
+    published.proof = envelope(v02.proof, 'proof', (data = {}) => ({ ...data, case_studies: selfDeclared(data.case_studies) }));
+  }
+  if (v02.reputation) {
+    published.reputation = {};
+    if (v02.reputation.redacted) published.reputation.redacted = envelope(v02.reputation.redacted, 'reputation.redacted', reputationData);
+    if (v02.reputation.full) published.reputation.full = envelope(v02.reputation.full, 'reputation.full', reputationData);
+  }
+  if (hasProtected) {
+    published.access = {
+      resource,
+      resource_metadata: `${base.origin}/.well-known/oauth-protected-resource${new URL(resource).pathname}`,
+    };
+  }
+
+  const { receipt_format, log_location, revocation, ...consent } = v02.consent;
+  published.privacy = v02.privacy;
+  published.consent = consent;
+  published.requester_policy = v02.requester_policy;
+
+  if (log_location) warnings.push('consent.log_location removed: receipts are kept by the host and never published.');
+  if (revocation) warnings.push('consent.revocation removed: revocation is a host requirement (RFC 7009 for clients).');
+  if (v02.consent_receipts) warnings.push('consent_receipts removed: move any receipts into the host’s consent log.');
+
+  return { published, protected: { version: '0.3.0', resource, sections }, warnings };
+}
