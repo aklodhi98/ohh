@@ -1,70 +1,67 @@
-# Consent Log
+# Consent log
 
-> **Status:** Draft / Placeholder
+In v0.3, OAuth is what enforces access. The consent log is the record of it: a receipt for every grant, refusal and revocation, written by the owner's authorization server or host.
 
-This document describes how consent receipts are stored and managed separately from the main harness file.
+- **Schema:** [`schema/consent-log.v0.3.schema.json`](../schema/consent-log.v0.3.schema.json)
+- **Example:** [`examples/v0.3/consent-log.json`](../examples/v0.3/consent-log.json)
+- **Where it comes from:** [v0.3 proposal](proposals/v0.3-access-and-provenance.md), section 3
 
----
+## Receipts are never published
 
-## Rationale
+The consent log is not a file on the owner's domain, and the harness does not point to one. The owner reads their receipts through their host, and the host may let them export the log in this format. v0.2's `consent.log_location`, the `/.well-known/hiring-consent-log.json` path and the top-level `consent_receipts` array are all removed.
 
-The harness file (`hiring-harness.json`) represents your professional identity — relatively static data about who you are, what you offer, and your policies.
-
-Consent receipts are transactional — they accumulate over time as you grant access to platforms, agents, and individuals. Mixing these concerns in a single file creates problems:
-
-- The file grows unboundedly
-- Static identity data and dynamic access logs have different update frequencies
-- Privacy expectations differ (you may want your harness public but your consent log private)
-
----
-
-## Proposed structure
-
-Consent receipts are stored in a separate file:
-
-```
-/.well-known/hiring-harness.json         # Your identity and policies
-/.well-known/hiring-consent-log.json     # Granted receipts (private by default)
-```
-
-The harness may reference the consent log location:
+## The log
 
 ```json
 {
-  "consent": {
-    "log_location": "/.well-known/hiring-consent-log.json",
-    ...
-  }
+  "version": "0.3.0",
+  "harness": "https://harness.example.com/h/adnanlodhi",
+  "receipts": [ ... ]
 }
 ```
 
----
+`harness` is the harness's `access.resource`.
 
-## Consent log schema
+## Every receipt
 
-> TODO: Define formal schema
+| Field | Meaning |
+|---|---|
+| `receipt_id` | This receipt, `cr_` + 6–32 lowercase letters or digits |
+| `grant_id` | The grant, `gr_` + 6–32. A grant and its later revocation share it. |
+| `outcome` | `granted`, `refused` or `revoked` |
+| `decided_at` | When the decision was made |
+| `requester_client_id` | The requester's OAuth `client_id` |
+| `requester_domain` | The host of the `client_id`. This is what the owner was shown. |
+| `requester_domain_verified` | `true` only for clients identified by a Client ID Metadata Document |
+| `purpose`, `requester_type`, `is_agent`, `on_behalf_of`, `client` | Copied from the [purpose claim](../schema/purpose-claim.v0.3.schema.json) the requester pushed |
+| `on_behalf_of_confirmed` | `true` when the requester's verified domain hosts the `on_behalf_of` harness, or that harness lists the requester's `client_id` in `access.authorized_requesters` |
+| `sections` | The sections requested, by name, for example `offer.rates` |
+| `decided_by` | Who decided (below) |
+| `delegate_client_id` | The delegate's `client_id`. Required when `decided_by` is `delegate`, and not allowed otherwise. |
 
-```json
-{
-  "version": "0.2.0",
-  "receipts": [
-    {
-      "receipt_id": "cr_8f4c2b19",
-      "granted_to": { ... },
-      "purpose": "...",
-      "scopes": ["read:rates"],
-      "issued_at": "2026-01-29T10:05:00Z",
-      "expires_at": "2026-01-30T10:05:00Z",
-      "revoked": false
-    }
-  ]
-}
-```
+## What each outcome adds
 
----
+| `outcome` | Requires | Not allowed | `decided_by` may be |
+|---|---|---|---|
+| `granted` | `scopes`, `expires_at` | `revoked_at` | `owner`, `standing_rule`, `delegate` |
+| `refused` | — | `scopes`, `expires_at`, `revoked_at` | `owner`, `standing_rule`, `delegate` |
+| `revoked` | `revoked_at` | `expires_at` | `owner`, `delegate`, `requester` |
 
-## Open questions
+`decided_by` values:
 
-- Should the consent log be cryptographically signed?
-- How are revocations recorded and propagated?
-- Should there be a maximum retention period for expired receipts?
+- `owner`: the owner decided.
+- `standing_rule`: one of the owner's standing rules in the authorization server decided. This never applies to `private` sections.
+- `delegate`: an app holding `ohh:grants.manage` decided, within the owner's standing rules. A delegate can never approve `private` sections or `identity.contact`.
+- `requester`: the requester revoked its own token ([RFC 7009](https://www.rfc-editor.org/rfc/rfc7009)). Only used for revocations.
+
+## Migrating from v0.2
+
+| v0.2 | v0.3 |
+|---|---|
+| `granted_to` | Replaced by `requester_client_id`, `requester_domain`, `requester_domain_verified` and the purpose claim fields |
+| `granted_to.type: "platform"` | `requester_type: "platform"` |
+| `granted_to.type: "client"` | `requester_type: "employer"` |
+| `granted_to.type: "agent"` | `is_agent: true`, with `requester_type` for the party it acts for |
+| `granted_to.type: "individual"` | `requester_type: "individual"` |
+| `receipt_version`, `revocable`, `revoked` | Removed. Revocation is its own receipt with `outcome: "revoked"`. |
+| `cache_ttl_minutes` | Removed from the receipt. It is set on each section. |
