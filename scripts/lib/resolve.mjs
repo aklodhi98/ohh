@@ -21,6 +21,9 @@ export function resolveHarness(published, protectedFile) {
     if (Array.isArray(node)) return node.map(walk);
     if (node === null || typeof node !== 'object') return node;
     if (isReference(node)) {
+      if (node.data !== undefined) {
+        throw new Error(`Reference to ${node.href} carries data: a ${node.visibility} section must only be served from its own href`);
+      }
       const section = sections[node.href];
       if (!section) throw new Error(`No protected section for ${node.href}`);
       if (section.visibility !== node.visibility) {

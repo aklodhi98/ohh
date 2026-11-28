@@ -64,3 +64,15 @@ test('does not mutate inputs', () => {
   resolved.proof.data.credentials.push('B');
   assert.deepEqual({ published, protectedFile }, before);
 });
+
+test('throws when a nested reference already carries data', () => {
+  // A protected identity section that inlines the private contact data, while the
+  // contact section also exists: the host would serve contact under identity's scope.
+  const published = { identity: ref('identity', 'permissioned', 'ohh:identity.read') };
+  const contact = { ...ref('identity.contact', 'private', 'ohh:contact.read'), data: { public_email: 'x@x.example' } };
+  const identity = { ...ref('identity', 'permissioned', 'ohh:identity.read'), data: { handle: 'x', contact } };
+  assert.throws(
+    () => resolveHarness(published, file({ [`${H}/sections/identity`]: identity, [`${H}/sections/identity.contact`]: contact })),
+    /identity\.contact.*carries data/,
+  );
+});

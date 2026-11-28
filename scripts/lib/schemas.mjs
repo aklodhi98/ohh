@@ -13,6 +13,7 @@ export const ids = {
   v02: `${base}open-hiring-harness.v0.2.schema.json`,
   published: `${base}open-hiring-harness.v0.3.schema.json`,
   resolved: `${base}open-hiring-harness.v0.3.schema.json#/$defs/ResolvedHarness`,
+  served: `${base}open-hiring-harness.v0.3.schema.json#/$defs/ServedSection`,
   purposeClaim: `${base}purpose-claim.v0.3.schema.json`,
   consentLog: `${base}consent-log.v0.3.schema.json`,
 };
@@ -32,6 +33,7 @@ export function loadValidators() {
     v02: get(ids.v02),
     published: get(ids.published),
     resolved: get(ids.resolved),
+    served: get(ids.served),
     purposeClaim: get(ids.purposeClaim),
     consentLog: get(ids.consentLog),
   };

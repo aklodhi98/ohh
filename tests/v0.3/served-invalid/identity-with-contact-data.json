@@ -1,0 +1,27 @@
+{
+  "visibility": "permissioned",
+  "href": "https://harness.example.com/h/alex-morgan/sections/identity",
+  "scopes_required": [
+    "ohh:identity.read"
+  ],
+  "data": {
+    "handle": "alex-morgan",
+    "display_name": "Alex Morgan",
+    "time_zone": "Australia/Melbourne",
+    "locality": {
+      "city": "Melbourne",
+      "region": "VIC",
+      "country": "AU"
+    },
+    "contact": {
+      "visibility": "private",
+      "href": "https://harness.example.com/h/alex-morgan/sections/identity.contact",
+      "scopes_required": [
+        "ohh:contact.read"
+      ],
+      "data": {
+        "public_email": "alex@alex-morgan.example"
+      }
+    }
+  }
+}

@@ -2418,6 +2418,110 @@
         }
       ]
     },
+    "ServedPersonIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedPersonIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ServedOrganizationIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedOrganizationIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ServedOffer": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedOfferData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:offer.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ServedSection": {
+      "description": "One section as GET {href} returns it. Nested sections (identity.contact inside identity, offer.rates inside offer) are always references here, never data.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ServedPersonIdentity"
+        },
+        {
+          "$ref": "#/$defs/ServedOrganizationIdentity"
+        },
+        {
+          "$ref": "#/$defs/ServedOffer"
+        },
+        {
+          "$ref": "#/$defs/ResolvedContact"
+        },
+        {
+          "$ref": "#/$defs/ResolvedRates"
+        },
+        {
+          "$ref": "#/$defs/ResolvedAvailabilitySummary"
+        },
+        {
+          "$ref": "#/$defs/ResolvedAvailabilityDetail"
+        },
+        {
+          "$ref": "#/$defs/ResolvedProof"
+        },
+        {
+          "$ref": "#/$defs/ResolvedReputationRedacted"
+        },
+        {
+          "$ref": "#/$defs/ResolvedReputationFull"
+        },
+        {
+          "$ref": "#/$defs/ResolvedCareerFit"
+        }
+      ]
+    },
     "KindRules": {
       "description": "Requirements for each profile kind. They need non-public data, so they are checked on the resolved harness.",
       "type": "object",

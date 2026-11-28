@@ -44,6 +44,13 @@ const checks = [
     invalid: jsonFiles('tests/v0.3/resolved-invalid'),
   },
   {
+    // Each section in a protected file, as the protected resource serves it: nested sections stay references.
+    label: 'v0.3 served section',
+    validator: validators.served,
+    valid: [],
+    invalid: jsonFiles('tests/v0.3/served-invalid'),
+  },
+  {
     label: 'v0.3 purpose claim',
     validator: validators.purposeClaim,
     valid: ['examples/v0.3/purpose-claim.json'],
@@ -76,6 +83,15 @@ for (const { label, validator, valid = [], invalid = [], prepare = (d) => d } of
   for (const file of invalid) {
     if (validator(readJson(file))) fail(`${file} should be rejected (${label})`);
     else console.log(`ok   ${file} rejected (${label})`);
+  }
+}
+
+if (validators.served) {
+  for (const file of jsonFiles('examples/v0.3').filter((f) => f.endsWith('.protected.json'))) {
+    for (const [href, section] of Object.entries(readJson(file).sections)) {
+      if (validators.served(section)) console.log(`ok   ${file} ${href.split('/').pop()} (v0.3 served section)`);
+      else fail(`${file} ${href} should be a valid served section:\n  ${errors(validators.served)}`);
+    }
   }
 }
 

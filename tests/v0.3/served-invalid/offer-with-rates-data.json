@@ -1,0 +1,37 @@
+{
+  "visibility": "permissioned",
+  "href": "https://harness.example.com/h/adnanlodhi/sections/offer",
+  "scopes_required": [
+    "ohh:offer.read"
+  ],
+  "data": {
+    "services": [],
+    "rates": {
+      "visibility": "permissioned",
+      "cache_ttl_minutes": 60,
+      "href": "https://harness.example.com/h/adnanlodhi/sections/offer.rates",
+      "scopes_required": [
+        "ohh:rates.read"
+      ],
+      "data": {
+        "currency": "AUD",
+        "units": [
+          {
+            "unit": "day",
+            "amount": 1200,
+            "notes": "Standard delivery rate"
+          },
+          {
+            "unit": "hour",
+            "amount": 180,
+            "notes": "Advisory / short consults"
+          }
+        ],
+        "rate_rules": [
+          "Urgent work (<7 days notice) +25%",
+          "Minimum booking: 2 hours for advisory, 3 days for delivery"
+        ]
+      }
+    }
+  }
+}

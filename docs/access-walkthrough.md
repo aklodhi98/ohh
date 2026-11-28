@@ -149,12 +149,12 @@ Cache-Control: no-store
 }
 ```
 
-The response is the section envelope with `data` filled in, the shape of `ResolvedRates` in [`schema/open-hiring-harness.v0.3.schema.json`](../schema/open-hiring-harness.v0.3.schema.json).
+The response is the section envelope with `data` filled in. Validate a response with `#/$defs/ServedSection` in [`schema/open-hiring-harness.v0.3.schema.json`](../schema/open-hiring-harness.v0.3.schema.json).
 
 - `Cache-Control: no-store` keeps it out of shared caches.
 - `cache_ttl_minutes` tells the agent it may keep the data for up to an hour after reading it.
 
-**Nested sections stay as references.** Two sections contain another section: `identity` contains `identity.contact`, and `offer` contains `offer.rates`. A response for the outer section returns the inner one as a reference, with `href` and `scopes_required` but no `data`, however it is marked. The requester reads it with its own request and its own scope. The `Resolved*` definitions in the schema describe a section after its inner references are resolved too, so validate an outer response after resolving them.
+**Nested sections stay as references.** Two sections contain another section: `identity` contains `identity.contact`, and `offer` contains `offer.rates`. A response for the outer section returns the inner one as a reference, with `href` and `scopes_required` but no `data`, however it is marked. The requester reads it with its own request and its own scope. `ServedSection` enforces this: an `identity` or `offer` response whose inner section carries `data` is rejected, because it would release contact details or rates under the wrong scope. (The `Resolved*` definitions describe a section after its inner references are resolved too, as in a resolved harness.)
 
 ## 8. The receipt
 
