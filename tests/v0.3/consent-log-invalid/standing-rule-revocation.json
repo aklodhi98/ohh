@@ -1,0 +1,33 @@
+{
+  "version": "0.3.0",
+  "harness": "https://harness.example.com/h/adnanlodhi",
+  "receipts": [
+    {
+      "receipt_id": "cr_d7720b5c",
+      "grant_id": "gr_51d0a7e3",
+      "outcome": "revoked",
+      "decided_at": "2026-12-03T08:00:00Z",
+      "requester_client_id": "https://agents.example/clients/northwind-recruiting",
+      "requester_domain": "agents.example",
+      "requester_domain_verified": true,
+      "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+      "requester_type": "recruiter",
+      "is_agent": true,
+      "on_behalf_of": {
+        "name": "Northwind Talent",
+        "harness": "https://northwind-talent.example/.well-known/hiring-harness.json"
+      },
+      "client": {
+        "name": "ClientCo",
+        "harness": "https://clientco.example/.well-known/hiring-harness.json"
+      },
+      "on_behalf_of_confirmed": true,
+      "sections": [
+        "offer.rates",
+        "reputation.redacted"
+      ],
+      "decided_by": "standing_rule",
+      "revoked_at": "2026-12-03T08:00:00Z"
+    }
+  ]
+}

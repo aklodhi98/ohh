@@ -1,0 +1,43 @@
+{
+  "version": "0.3.0",
+  "harness": "https://harness.example.com/h/adnanlodhi",
+  "receipts": [
+    {
+      "receipt_id": "cr_8f4c2b19",
+      "grant_id": "gr_51d0a7e3",
+      "outcome": "granted",
+      "decided_at": "2026-12-01T10:05:00Z",
+      "requester_client_id": "https://agents.example/clients/northwind-recruiting",
+      "requester_domain": "agents.example",
+      "requester_domain_verified": true,
+      "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+      "requester_type": "recruiter",
+      "is_agent": true,
+      "on_behalf_of": {
+        "name": "Northwind Talent",
+        "harness": "https://northwind-talent.example/.well-known/hiring-harness.json"
+      },
+      "client": {
+        "name": "ClientCo",
+        "harness": "https://clientco.example/.well-known/hiring-harness.json"
+      },
+      "on_behalf_of_confirmed": true,
+      "sections": [
+        "offer.rates",
+        "reputation.redacted"
+      ],
+      "decided_by": "delegate",
+      "delegate_client_id": "https://assistant.example/clients/owner-agent",
+      "scopes": [
+        "ohh:rates.read",
+        "ohh:reputation.read"
+      ],
+      "expires_at": "2026-12-08T10:05:00Z",
+      "granted_to": {
+        "id": "platform_example_001",
+        "name": "Example Platform",
+        "type": "platform"
+      }
+    }
+  ]
+}

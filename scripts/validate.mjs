@@ -49,6 +49,12 @@ const checks = [
     valid: ['examples/v0.3/purpose-claim.json'],
     invalid: jsonFiles('tests/v0.3/purpose-claim-invalid'),
   },
+  {
+    label: 'v0.3 consent log',
+    validator: validators.consentLog,
+    valid: ['examples/v0.3/consent-log.json'],
+    invalid: jsonFiles('tests/v0.3/consent-log-invalid'),
+  },
 ];
 
 for (const { label, validator, valid = [], invalid = [], prepare = (d) => d } of checks) {
