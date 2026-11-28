@@ -2050,6 +2050,659 @@
           }
         }
       ]
+    },
+    "ResolvedEnvelope": {
+      "type": "object",
+      "required": [
+        "visibility",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "cache_ttl_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10080
+        },
+        "scopes_required": {
+          "$ref": "#/$defs/ScopeList"
+        },
+        "href": {
+          "$ref": "#/$defs/HttpsUrl",
+          "description": "Where the protected resource serves this section."
+        },
+        "data": {}
+      },
+      "description": "A section with its data, as served by the protected resource or merged into a resolved harness.",
+      "if": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "const": "public"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "href"
+          ],
+          "properties": {
+            "href": true
+          },
+          "type": "object"
+        }
+      },
+      "else": {
+        "required": [
+          "href",
+          "scopes_required"
+        ],
+        "properties": {
+          "href": true,
+          "scopes_required": true
+        },
+        "type": "object"
+      }
+    },
+    "ResolvedContact": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ContactData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:contact.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedPersonIdentityData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PersonIdentityBase"
+        }
+      ],
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/ResolvedContact"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "ResolvedOrganizationIdentityData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/OrganizationIdentityBase"
+        }
+      ],
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/ResolvedContact"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "ResolvedPersonIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ResolvedPersonIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedOrganizationIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ResolvedOrganizationIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedRates": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/RatesData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:rates.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedOfferData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/OfferBase"
+        }
+      ],
+      "properties": {
+        "rates": {
+          "$ref": "#/$defs/ResolvedRates"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "ResolvedOffer": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ResolvedOfferData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:offer.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedAvailabilitySummary": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/AvailabilitySummaryData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:availability.summary.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedAvailabilityDetail": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/AvailabilityDetailData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:availability.detail.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/ResolvedAvailabilitySummary"
+        },
+        "detail": {
+          "$ref": "#/$defs/ResolvedAvailabilityDetail"
+        }
+      },
+      "minProperties": 1
+    },
+    "ResolvedProof": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ProofData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:proof.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedReputationRedacted": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ReputationData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:reputation.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedReputationFull": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ReputationData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:reputation.full.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedReputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "redacted": {
+          "$ref": "#/$defs/ResolvedReputationRedacted"
+        },
+        "full": {
+          "$ref": "#/$defs/ResolvedReputationFull"
+        }
+      },
+      "minProperties": 1
+    },
+    "ResolvedCareerFit": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ResolvedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/CareerFitData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:career_fit.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "KindRules": {
+      "description": "Requirements for each profile kind. They need non-public data, so they are checked on the resolved harness.",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "independent"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "required": [
+              "offer"
+            ],
+            "properties": {
+              "offer": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "required": [
+                      "services",
+                      "rates"
+                    ],
+                    "properties": {
+                      "services": {
+                        "type": "array",
+                        "minItems": 1
+                      },
+                      "rates": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "job_seeker"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "offer"
+                ],
+                "properties": {
+                  "offer": {
+                    "type": "object",
+                    "required": [
+                      "data"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "required": [
+                          "roles"
+                        ],
+                        "properties": {
+                          "roles": {
+                            "type": "array",
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "career_fit"
+                ],
+                "properties": {
+                  "career_fit": {
+                    "type": "object",
+                    "required": [
+                      "data"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "required": [
+                          "target_occupations"
+                        ],
+                        "properties": {
+                          "target_occupations": {
+                            "type": "array",
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "employer",
+                      "recruiter"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "required": [
+              "identity"
+            ],
+            "properties": {
+              "identity": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "required": [
+                      "legal_name",
+                      "domain"
+                    ],
+                    "properties": {
+                      "legal_name": true,
+                      "domain": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResolvedHarness": {
+      "title": "Open Hiring Harness v0.3, resolved",
+      "description": "A published harness merged with every protected section. Owners' hosts validate this before publishing.",
+      "type": "object",
+      "required": [
+        "version",
+        "entity_type",
+        "profile",
+        "identity",
+        "privacy",
+        "consent",
+        "requester_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "0.3.0"
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "individual",
+            "organization"
+          ]
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "identity": {
+          "type": "object",
+          "description": "PersonIdentity or OrganizationIdentity, chosen by entity_type."
+        },
+        "offer": {
+          "$ref": "#/$defs/ResolvedOffer"
+        },
+        "availability": {
+          "$ref": "#/$defs/ResolvedAvailability"
+        },
+        "proof": {
+          "$ref": "#/$defs/ResolvedProof"
+        },
+        "reputation": {
+          "$ref": "#/$defs/ResolvedReputation"
+        },
+        "career_fit": {
+          "$ref": "#/$defs/ResolvedCareerFit"
+        },
+        "access": {
+          "$ref": "#/$defs/Access"
+        },
+        "privacy": {
+          "$ref": "#/$defs/Privacy"
+        },
+        "consent": {
+          "$ref": "#/$defs/Consent"
+        },
+        "requester_policy": {
+          "$ref": "#/$defs/RequesterPolicy"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/CoreRules"
+        },
+        {
+          "$ref": "#/$defs/KindRules"
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "entity_type"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "organization"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identity": {
+                "$ref": "#/$defs/ResolvedOrganizationIdentity"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "identity": {
+                "$ref": "#/$defs/ResolvedPersonIdentity"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

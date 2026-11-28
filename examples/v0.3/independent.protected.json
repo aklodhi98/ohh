@@ -1,0 +1,99 @@
+{
+  "version": "0.3.0",
+  "resource": "https://harness.example.com/h/adnanlodhi",
+  "sections": {
+    "https://harness.example.com/h/adnanlodhi/sections/identity.contact": {
+      "visibility": "private",
+      "href": "https://harness.example.com/h/adnanlodhi/sections/identity.contact",
+      "scopes_required": ["ohh:contact.read"],
+      "data": { "contact_form": "https://aklodhi.com/contact" }
+    },
+
+    "https://harness.example.com/h/adnanlodhi/sections/offer.rates": {
+      "visibility": "permissioned",
+      "cache_ttl_minutes": 60,
+      "href": "https://harness.example.com/h/adnanlodhi/sections/offer.rates",
+      "scopes_required": ["ohh:rates.read"],
+      "data": {
+        "currency": "AUD",
+        "units": [
+          { "unit": "day", "amount": 1200, "notes": "Standard delivery rate" },
+          { "unit": "hour", "amount": 180, "notes": "Advisory / short consults" }
+        ],
+        "rate_rules": [
+          "Urgent work (<7 days notice) +25%",
+          "Minimum booking: 2 hours for advisory, 3 days for delivery"
+        ]
+      }
+    },
+
+    "https://harness.example.com/h/adnanlodhi/sections/availability.detail": {
+      "visibility": "private",
+      "href": "https://harness.example.com/h/adnanlodhi/sections/availability.detail",
+      "scopes_required": ["ohh:availability.detail.read"],
+      "data": {
+        "notes": "Prefer Tue–Thu blocks; evenings ok for advisory.",
+        "blackout_ranges": [{ "start_date": "2027-03-27", "end_date": "2027-04-05", "reason": "Family travel" }]
+      }
+    },
+
+    "https://harness.example.com/h/adnanlodhi/sections/reputation.redacted": {
+      "visibility": "permissioned",
+      "cache_ttl_minutes": 60,
+      "href": "https://harness.example.com/h/adnanlodhi/sections/reputation.redacted",
+      "scopes_required": ["ohh:reputation.read"],
+      "data": {
+        "endorsements": [
+          {
+            "id": "end_2f1a9c3d",
+            "statement": "Adnan rapidly clarified the service model and reduced decision churn; the blueprint became our delivery backbone.",
+            "issuer": { "name": "Jane D.", "org": "Gov Agency (redacted)" },
+            "scope_tags": ["service_design", "blueprint"],
+            "issued_at": "2025-11-02T09:15:00Z",
+            "redaction_level": "partial",
+            "provenance": {
+              "source": "attested",
+              "observed_at": "2025-11-02",
+              "issuer": { "name": "Gov Agency (redacted)" },
+              "method": "email_domain: redacted.gov.au"
+            }
+          }
+        ],
+        "claims": [
+          {
+            "type": "years_experience",
+            "value": 12,
+            "evidence": "Portfolio timeline: https://aklodhi.com",
+            "provenance": { "source": "self_declared" }
+          }
+        ]
+      }
+    },
+
+    "https://harness.example.com/h/adnanlodhi/sections/reputation.full": {
+      "visibility": "private",
+      "href": "https://harness.example.com/h/adnanlodhi/sections/reputation.full",
+      "scopes_required": ["ohh:reputation.full.read"],
+      "data": { "endorsements": [], "claims": [] }
+    },
+
+    "https://harness.example.com/h/adnanlodhi/sections/career_fit": {
+      "visibility": "permissioned",
+      "href": "https://harness.example.com/h/adnanlodhi/sections/career_fit",
+      "scopes_required": ["ohh:career_fit.read"],
+      "data": {
+        "work_values": [
+          { "name": "Autonomy", "importance": 90, "provenance": { "source": "self_declared" } },
+          { "name": "Public impact", "importance": 80, "provenance": { "source": "self_declared" } }
+        ],
+        "target_occupations": [
+          {
+            "name": "Service design lead",
+            "codes": [{ "system": "onet-soc", "code": "15-1255.00", "label": "Web and Digital Interface Designers" }],
+            "provenance": { "source": "self_declared" }
+          }
+        ]
+      }
+    }
+  }
+}

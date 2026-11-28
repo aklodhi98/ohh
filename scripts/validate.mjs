@@ -2,6 +2,7 @@
 // and every fixture in an *invalid* folder is rejected by its schema.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolveHarness } from './lib/resolve.mjs';
 import { loadValidators, readJson, root } from './lib/schemas.mjs';
 
 const validators = loadValidators();
@@ -31,6 +32,16 @@ const checks = [
     validator: validators.published,
     valid: jsonFiles('examples/v0.3').filter((f) => f.endsWith('.published.json')),
     invalid: [...jsonFiles('tests/v0.3/published-invalid'), 'examples/harness.v0.2.example.json'],
+  },
+  {
+    label: 'v0.3 resolved',
+    validator: validators.resolved,
+    // Each <name>.published.json with a matching <name>.protected.json is merged, then validated.
+    valid: jsonFiles('examples/v0.3')
+      .filter((f) => f.endsWith('.published.json'))
+      .filter((f) => existsSync(join(root, f.replace('.published.json', '.protected.json')))),
+    prepare: (published, file) => resolveHarness(published, readJson(file.replace('.published.json', '.protected.json'))),
+    invalid: jsonFiles('tests/v0.3/resolved-invalid'),
   },
 ];
 

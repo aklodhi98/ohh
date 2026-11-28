@@ -1,0 +1,115 @@
+{
+  "version": "0.3.0",
+  "entity_type": "individual",
+  "profile": {
+    "kind": "independent"
+  },
+  "identity": {
+    "visibility": "public",
+    "data": {
+      "handle": "sam.rivera",
+      "display_name": "Sam Rivera",
+      "time_zone": "Europe/London",
+      "locality": {
+        "country": "GB"
+      },
+      "contact": {
+        "visibility": "private",
+        "href": "https://host.example/h/sam/sections/identity.contact",
+        "scopes_required": [
+          "ohh:contact.read"
+        ],
+        "data": {
+          "public_email": "sam@sam.example"
+        }
+      }
+    }
+  },
+  "offer": {
+    "visibility": "public",
+    "data": {
+      "roles": [
+        {
+          "name": "Data engineer"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Python",
+          "level": "strong",
+          "provenance": {
+            "source": "self_declared"
+          }
+        }
+      ],
+      "services": [
+        {
+          "id": "pipeline_build",
+          "name": "Data pipeline build",
+          "description": "Design and build a batch data pipeline end to end.",
+          "outcomes": [
+            "Working pipeline"
+          ],
+          "typical_duration_days": 20
+        }
+      ]
+    }
+  },
+  "proof": {
+    "visibility": "public",
+    "data": {
+      "case_studies": [
+        {
+          "title": "Pipeline rebuild",
+          "url": "https://sam.example/work",
+          "provenance": {
+            "source": "self_declared"
+          }
+        }
+      ]
+    }
+  },
+  "access": {
+    "resource": "https://host.example/h/sam",
+    "resource_metadata": "https://host.example/.well-known/oauth-protected-resource/h/sam"
+  },
+  "privacy": {
+    "default_visibility": "permissioned",
+    "indexing": {
+      "allow": true,
+      "robots_policy": "allow",
+      "allow_search_engines": true
+    },
+    "caching": {
+      "public_ttl_minutes": 1440,
+      "permissioned_ttl_minutes": 60,
+      "private_ttl_minutes": 0
+    },
+    "rate_limits": {
+      "anonymous_per_minute": 10,
+      "identified_per_minute": 120
+    },
+    "contact_protection": {
+      "expose_email": "never",
+      "expose_calendar_link": "permissioned",
+      "preferred_lead_routing": "email"
+    }
+  },
+  "consent": {
+    "required_for": [
+      "permissioned",
+      "private"
+    ],
+    "grant_modes": [
+      "one_time",
+      "timeboxed"
+    ],
+    "max_standing_grant_days": 30
+  },
+  "requester_policy": {
+    "require_requester_identity": true,
+    "require_purpose": true,
+    "require_scopes": true,
+    "deny_if_missing": true
+  }
+}
