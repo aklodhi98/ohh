@@ -1,0 +1,9 @@
+{
+  "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+  "requester_type": "recruiter",
+  "is_agent": true,
+  "client": {
+    "name": "ClientCo",
+    "harness": "https://clientco.example/.well-known/hiring-harness.json"
+  }
+}

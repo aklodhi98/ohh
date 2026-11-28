@@ -43,6 +43,12 @@ const checks = [
     prepare: (published, file) => resolveHarness(published, readJson(file.replace('.published.json', '.protected.json'))),
     invalid: jsonFiles('tests/v0.3/resolved-invalid'),
   },
+  {
+    label: 'v0.3 purpose claim',
+    validator: validators.purposeClaim,
+    valid: ['examples/v0.3/purpose-claim.json'],
+    invalid: jsonFiles('tests/v0.3/purpose-claim-invalid'),
+  },
 ];
 
 for (const { label, validator, valid = [], invalid = [], prepare = (d) => d } of checks) {

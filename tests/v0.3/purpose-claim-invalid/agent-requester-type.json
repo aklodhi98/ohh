@@ -1,0 +1,9 @@
+{
+  "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+  "requester_type": "agent",
+  "is_agent": true,
+  "on_behalf_of": {
+    "name": "Northwind Talent",
+    "harness": "https://northwind-talent.example/.well-known/hiring-harness.json"
+  }
+}

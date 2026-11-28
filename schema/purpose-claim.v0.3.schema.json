@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openhiringharness.org/schema/purpose-claim.v0.3.schema.json",
+  "title": "Open Hiring Harness v0.3 purpose claim",
+  "description": "The claim a requester pushes with the UMA grant, as claim_token (base64url JSON) with claim_token_format https://openhiringharness.org/claims/purpose.",
+  "type": "object",
+  "required": ["purpose", "requester_type", "is_agent", "on_behalf_of"],
+  "additionalProperties": false,
+  "properties": {
+    "purpose": { "type": "string", "minLength": 8, "maxLength": 320, "description": "Why the requester wants these sections." },
+    "requester_type": { "$ref": "#/$defs/RequesterType" },
+    "is_agent": { "type": "boolean", "description": "True when an AI agent is making the request, whoever operates it." },
+    "on_behalf_of": { "$ref": "#/$defs/PartyRef" },
+    "client": { "$ref": "#/$defs/PartyRef", "description": "For a recruiter, the employer it is recruiting for." }
+  },
+  "if": {
+    "type": "object",
+    "required": ["requester_type"],
+    "properties": { "requester_type": { "not": { "const": "recruiter" } } }
+  },
+  "then": { "not": { "type": "object", "required": ["client"], "properties": { "client": true } } },
+  "$defs": {
+    "RequesterType": {
+      "type": "string",
+      "enum": ["platform", "employer", "recruiter", "individual"],
+      "description": "The kind of party the request is for."
+    },
+    "PartyRef": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "harness": { "type": "string", "format": "uri", "pattern": "^https://", "description": "The party's published harness, where it has one." }
+      }
+    }
+  }
+}
