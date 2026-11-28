@@ -26,6 +26,12 @@ const checks = [
     valid: ['examples/harness.v0.2.example.json'],
     invalid: jsonFiles('tests/v0.2/invalid'),
   },
+  {
+    label: 'v0.3 published',
+    validator: validators.published,
+    valid: jsonFiles('examples/v0.3').filter((f) => f.endsWith('.published.json')),
+    invalid: [...jsonFiles('tests/v0.3/published-invalid'), 'examples/harness.v0.2.example.json'],
+  },
 ];
 
 for (const { label, validator, valid = [], invalid = [], prepare = (d) => d } of checks) {

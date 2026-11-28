@@ -1,0 +1,2055 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openhiringharness.org/schema/open-hiring-harness.v0.3.schema.json",
+  "title": "Open Hiring Harness v0.3, published",
+  "description": "Validates the published harness. For a harness merged with its protected sections, use #/$defs/ResolvedHarness.",
+  "type": "object",
+  "required": [
+    "version",
+    "entity_type",
+    "profile",
+    "identity",
+    "privacy",
+    "consent",
+    "requester_policy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "0.3.0"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "organization"
+      ]
+    },
+    "profile": {
+      "$ref": "#/$defs/Profile"
+    },
+    "identity": {
+      "type": "object",
+      "description": "PersonIdentity or OrganizationIdentity, chosen by entity_type."
+    },
+    "offer": {
+      "$ref": "#/$defs/PublishedOffer"
+    },
+    "availability": {
+      "$ref": "#/$defs/PublishedAvailability"
+    },
+    "proof": {
+      "$ref": "#/$defs/PublishedProof"
+    },
+    "reputation": {
+      "$ref": "#/$defs/PublishedReputation"
+    },
+    "career_fit": {
+      "$ref": "#/$defs/PublishedCareerFit"
+    },
+    "access": {
+      "$ref": "#/$defs/Access"
+    },
+    "privacy": {
+      "$ref": "#/$defs/Privacy"
+    },
+    "consent": {
+      "$ref": "#/$defs/Consent"
+    },
+    "requester_policy": {
+      "$ref": "#/$defs/RequesterPolicy"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/CoreRules"
+    },
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "entity_type"
+        ],
+        "properties": {
+          "entity_type": {
+            "const": "organization"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "identity": {
+            "$ref": "#/$defs/PublishedOrganizationIdentity"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "identity": {
+            "$ref": "#/$defs/PublishedPersonIdentity"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "Visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "permissioned",
+        "private"
+      ]
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "ReadScope": {
+      "type": "string",
+      "enum": [
+        "ohh:identity.read",
+        "ohh:contact.read",
+        "ohh:offer.read",
+        "ohh:rates.read",
+        "ohh:availability.summary.read",
+        "ohh:availability.detail.read",
+        "ohh:proof.read",
+        "ohh:reputation.read",
+        "ohh:reputation.full.read",
+        "ohh:career_fit.read"
+      ],
+      "description": "The ohh: read scope for each section (proposal section 2)."
+    },
+    "ScopeList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ReadScope"
+          },
+          {
+            "pattern": "^(?!ohh:)[a-z][a-z0-9_-]*:[a-z0-9_.-]+$"
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "ohh: scopes must be read scopes from the vocabulary. Implementers may add scopes under their own prefix."
+    },
+    "SectionName": {
+      "type": "string",
+      "enum": [
+        "identity",
+        "identity.contact",
+        "offer",
+        "offer.rates",
+        "availability.summary",
+        "availability.detail",
+        "proof",
+        "reputation.redacted",
+        "reputation.full",
+        "career_fit"
+      ]
+    },
+    "Issuer": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "url": {
+          "$ref": "#/$defs/HttpsUrl"
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "self_declared",
+            "assessed",
+            "first_party",
+            "attested",
+            "inferred"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "evidence_url": {
+          "$ref": "#/$defs/HttpsUrl"
+        }
+      },
+      "description": "Where a claim came from. Labels evidence; never weights it.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "enum": [
+                  "assessed",
+                  "first_party",
+                  "attested"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "issuer"
+            ],
+            "properties": {
+              "issuer": true
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "enum": [
+                  "assessed",
+                  "inferred"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "method"
+            ],
+            "properties": {
+              "method": true
+            },
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "Code": {
+      "type": "object",
+      "required": [
+        "system",
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "onet-soc",
+                "esco",
+                "anzsco",
+                "osca",
+                "isco-08"
+              ]
+            },
+            {
+              "pattern": "^x-[a-z0-9-]+$"
+            }
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "Occupation": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/OccupationFields"
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "TargetOccupation": {
+      "type": "object",
+      "required": [
+        "provenance"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/OccupationFields"
+        }
+      ],
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "OccupationFields": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Code"
+          }
+        }
+      }
+    },
+    "Locality": {
+      "type": "object",
+      "required": [
+        "country"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "ISO 3166-1 alpha-2"
+        }
+      }
+    },
+    "Links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "website": {
+          "type": "string"
+        },
+        "portfolio": {
+          "type": "string"
+        },
+        "linkedin": {
+          "type": "string"
+        },
+        "github": {
+          "type": "string"
+        },
+        "calendar_booking": {
+          "type": "string"
+        }
+      }
+    },
+    "ContactData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "public_email": {
+          "type": "string"
+        },
+        "contact_form": {
+          "type": "string"
+        }
+      }
+    },
+    "Skill": {
+      "type": "object",
+      "required": [
+        "name",
+        "level",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "aware",
+            "working",
+            "strong",
+            "expert"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Code"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "Service": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "outcomes",
+        "typical_duration_days"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_\\-]{3,48}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "typical_duration_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "delivery_mode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "onsite",
+              "hybrid"
+            ]
+          }
+        },
+        "min_engagement_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "RateUnit": {
+      "type": "object",
+      "required": [
+        "unit",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "project"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "RatesData": {
+      "type": "object",
+      "required": [
+        "currency",
+        "units"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3,
+          "description": "ISO 4217"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RateUnit"
+          },
+          "minItems": 1
+        },
+        "rate_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "AvailabilitySummaryData": {
+      "type": "object",
+      "required": [
+        "status",
+        "weekly_capacity_hours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "limited",
+            "closed"
+          ]
+        },
+        "weekly_capacity_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "available_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "BlackoutRange": {
+      "type": "object",
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "AvailabilityDetailData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "blackout_ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BlackoutRange"
+          }
+        }
+      }
+    },
+    "CaseStudy": {
+      "type": "object",
+      "required": [
+        "title",
+        "url",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "ProofData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "case_studies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CaseStudy"
+          }
+        },
+        "credentials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "EndorsementIssuer": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "org": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "Endorsement": {
+      "type": "object",
+      "required": [
+        "id",
+        "statement",
+        "issuer",
+        "issued_at",
+        "redaction_level",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_\\-]{8,64}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 800
+        },
+        "issuer": {
+          "$ref": "#/$defs/EndorsementIssuer"
+        },
+        "scope_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "redaction_level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "partial",
+            "full"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "ReputationClaim": {
+      "type": "object",
+      "required": [
+        "type",
+        "value",
+        "evidence",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "projects_completed",
+            "repeat_clients",
+            "years_experience"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "ReputationData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "endorsements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Endorsement"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReputationClaim"
+          }
+        }
+      }
+    },
+    "Score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "CareerFitData": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interests": {
+          "type": "object",
+          "required": [
+            "R",
+            "I",
+            "A",
+            "S",
+            "E",
+            "C",
+            "provenance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "R": {
+              "$ref": "#/$defs/Score"
+            },
+            "I": {
+              "$ref": "#/$defs/Score"
+            },
+            "A": {
+              "$ref": "#/$defs/Score"
+            },
+            "S": {
+              "$ref": "#/$defs/Score"
+            },
+            "E": {
+              "$ref": "#/$defs/Score"
+            },
+            "C": {
+              "$ref": "#/$defs/Score"
+            },
+            "provenance": {
+              "$ref": "#/$defs/Provenance"
+            }
+          },
+          "description": "RIASEC interest scores, 0-100. provenance.method names the instrument."
+        },
+        "work_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              }
+            }
+          }
+        },
+        "target_occupations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TargetOccupation"
+          }
+        }
+      }
+    },
+    "PersonIdentityBase": {
+      "type": "object",
+      "required": [
+        "handle",
+        "display_name",
+        "time_zone",
+        "locality"
+      ],
+      "properties": {
+        "handle": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-\\.]{3,64}$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "time_zone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "locality": {
+          "$ref": "#/$defs/Locality"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 32
+          }
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        }
+      }
+    },
+    "OrganizationIdentityBase": {
+      "type": "object",
+      "required": [
+        "display_name"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "legal_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "domain": {
+          "type": "string",
+          "format": "hostname",
+          "description": "Must be the host serving the published harness, or a parent domain of it."
+        },
+        "accountable_contact": {
+          "type": "object",
+          "required": [
+            "role"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120
+            },
+            "name": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120
+            }
+          },
+          "description": "Who approves private requests for the organisation."
+        },
+        "registrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "system",
+              "number",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "system": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "au-abn",
+                      "uk-companies-house",
+                      "us-ein"
+                    ]
+                  },
+                  {
+                    "pattern": "^x-[a-z0-9-]+$"
+                  }
+                ]
+              },
+              "number": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              }
+            }
+          }
+        },
+        "links": {
+          "$ref": "#/$defs/Links"
+        }
+      }
+    },
+    "OfferBase": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Occupation"
+          }
+        },
+        "specialties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Skill"
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Service"
+          }
+        },
+        "industries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "working_preferences": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "client_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "team_modes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Profile": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "job_seeker",
+            "employee",
+            "employer",
+            "recruiter"
+          ]
+        }
+      }
+    },
+    "Access": {
+      "type": "object",
+      "required": [
+        "resource",
+        "resource_metadata"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/HttpsUrl"
+        },
+        "resource_metadata": {
+          "$ref": "#/$defs/HttpsUrl",
+          "description": "RFC 9728 Protected Resource Metadata URL."
+        },
+        "authorized_requesters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HttpsUrl"
+          },
+          "uniqueItems": true,
+          "description": "client_id URLs allowed to request on this party's behalf."
+        }
+      }
+    },
+    "Privacy": {
+      "type": "object",
+      "required": [
+        "default_visibility",
+        "indexing",
+        "caching",
+        "rate_limits",
+        "contact_protection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "default_visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "indexing": {
+          "type": "object",
+          "required": [
+            "allow",
+            "robots_policy",
+            "allow_search_engines"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "type": "boolean"
+            },
+            "robots_policy": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "disallow"
+              ]
+            },
+            "allow_search_engines": {
+              "type": "boolean"
+            }
+          }
+        },
+        "caching": {
+          "type": "object",
+          "required": [
+            "public_ttl_minutes",
+            "permissioned_ttl_minutes",
+            "private_ttl_minutes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "public_ttl_minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10080
+            },
+            "permissioned_ttl_minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10080
+            },
+            "private_ttl_minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10080
+            }
+          }
+        },
+        "rate_limits": {
+          "type": "object",
+          "required": [
+            "anonymous_per_minute",
+            "identified_per_minute"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "anonymous_per_minute": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "identified_per_minute": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          }
+        },
+        "contact_protection": {
+          "type": "object",
+          "required": [
+            "expose_email",
+            "expose_calendar_link",
+            "preferred_lead_routing"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "expose_email": {
+              "type": "string",
+              "enum": [
+                "never",
+                "permissioned",
+                "public"
+              ]
+            },
+            "expose_calendar_link": {
+              "type": "string",
+              "enum": [
+                "never",
+                "permissioned",
+                "public"
+              ]
+            },
+            "preferred_lead_routing": {
+              "type": "string",
+              "enum": [
+                "email",
+                "calendar",
+                "webhook"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Consent": {
+      "type": "object",
+      "required": [
+        "required_for",
+        "grant_modes",
+        "max_standing_grant_days"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "required_for": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Visibility"
+          },
+          "minItems": 1
+        },
+        "grant_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "timeboxed",
+              "standing"
+            ]
+          },
+          "minItems": 1
+        },
+        "max_standing_grant_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        }
+      }
+    },
+    "RequesterPolicy": {
+      "type": "object",
+      "required": [
+        "require_requester_identity",
+        "require_purpose",
+        "require_scopes",
+        "deny_if_missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "require_requester_identity": {
+          "type": "boolean"
+        },
+        "require_purpose": {
+          "type": "boolean"
+        },
+        "require_scopes": {
+          "type": "boolean"
+        },
+        "deny_if_missing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CoreRules": {
+      "description": "Rules shared by the published and resolved harness.",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "entity_type"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "organization"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "employer",
+                      "recruiter"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "type": "object",
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "independent",
+                      "job_seeker",
+                      "employee"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "entity_type"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "organization"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "offer"
+                  ],
+                  "properties": {
+                    "offer": true
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "availability"
+                  ],
+                  "properties": {
+                    "availability": true
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "career_fit"
+                  ],
+                  "properties": {
+                    "career_fit": true
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "identity"
+                ],
+                "properties": {
+                  "identity": {
+                    "type": "object",
+                    "required": [
+                      "visibility"
+                    ],
+                    "properties": {
+                      "visibility": {
+                        "enum": [
+                          "permissioned",
+                          "private"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "identity"
+                ],
+                "properties": {
+                  "identity": {
+                    "type": "object",
+                    "required": [
+                      "data"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "required": [
+                          "contact"
+                        ],
+                        "properties": {
+                          "contact": {
+                            "type": "object",
+                            "required": [
+                              "visibility"
+                            ],
+                            "properties": {
+                              "visibility": {
+                                "enum": [
+                                  "permissioned",
+                                  "private"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "offer"
+                ],
+                "properties": {
+                  "offer": {
+                    "type": "object",
+                    "required": [
+                      "visibility"
+                    ],
+                    "properties": {
+                      "visibility": {
+                        "enum": [
+                          "permissioned",
+                          "private"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "offer"
+                ],
+                "properties": {
+                  "offer": {
+                    "type": "object",
+                    "required": [
+                      "data"
+                    ],
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "required": [
+                          "rates"
+                        ],
+                        "properties": {
+                          "rates": {
+                            "type": "object",
+                            "required": [
+                              "visibility"
+                            ],
+                            "properties": {
+                              "visibility": {
+                                "enum": [
+                                  "permissioned",
+                                  "private"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "availability"
+                ],
+                "properties": {
+                  "availability": {
+                    "type": "object",
+                    "required": [
+                      "summary"
+                    ],
+                    "properties": {
+                      "summary": {
+                        "type": "object",
+                        "required": [
+                          "visibility"
+                        ],
+                        "properties": {
+                          "visibility": {
+                            "enum": [
+                              "permissioned",
+                              "private"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "availability"
+                ],
+                "properties": {
+                  "availability": {
+                    "type": "object",
+                    "required": [
+                      "detail"
+                    ],
+                    "properties": {
+                      "detail": {
+                        "type": "object",
+                        "required": [
+                          "visibility"
+                        ],
+                        "properties": {
+                          "visibility": {
+                            "enum": [
+                              "permissioned",
+                              "private"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "proof"
+                ],
+                "properties": {
+                  "proof": {
+                    "type": "object",
+                    "required": [
+                      "visibility"
+                    ],
+                    "properties": {
+                      "visibility": {
+                        "enum": [
+                          "permissioned",
+                          "private"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "reputation"
+                ],
+                "properties": {
+                  "reputation": {
+                    "type": "object",
+                    "required": [
+                      "redacted"
+                    ],
+                    "properties": {
+                      "redacted": {
+                        "type": "object",
+                        "required": [
+                          "visibility"
+                        ],
+                        "properties": {
+                          "visibility": {
+                            "enum": [
+                              "permissioned",
+                              "private"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "reputation"
+                ],
+                "properties": {
+                  "reputation": {
+                    "type": "object",
+                    "required": [
+                      "full"
+                    ],
+                    "properties": {
+                      "full": {
+                        "type": "object",
+                        "required": [
+                          "visibility"
+                        ],
+                        "properties": {
+                          "visibility": {
+                            "enum": [
+                              "permissioned",
+                              "private"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "career_fit"
+                ],
+                "properties": {
+                  "career_fit": {
+                    "type": "object",
+                    "required": [
+                      "visibility"
+                    ],
+                    "properties": {
+                      "visibility": {
+                        "enum": [
+                          "permissioned",
+                          "private"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "access"
+            ],
+            "properties": {
+              "access": true
+            },
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "PublishedEnvelope": {
+      "type": "object",
+      "required": [
+        "visibility"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "cache_ttl_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10080
+        },
+        "scopes_required": {
+          "$ref": "#/$defs/ScopeList"
+        },
+        "href": {
+          "$ref": "#/$defs/HttpsUrl",
+          "description": "Where the protected resource serves this section."
+        },
+        "data": {}
+      },
+      "description": "A section in the published harness. Public sections carry data inline; permissioned and private sections carry only href and scopes_required.",
+      "if": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "const": "public"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "data"
+        ],
+        "not": {
+          "required": [
+            "href"
+          ],
+          "properties": {
+            "href": true
+          },
+          "type": "object"
+        },
+        "properties": {
+          "data": true
+        },
+        "type": "object"
+      },
+      "else": {
+        "required": [
+          "href",
+          "scopes_required"
+        ],
+        "not": {
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": true
+          },
+          "type": "object"
+        },
+        "properties": {
+          "href": true,
+          "scopes_required": true
+        },
+        "type": "object"
+      }
+    },
+    "PublishedContact": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ContactData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:contact.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedPersonIdentityData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PersonIdentityBase"
+        }
+      ],
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/PublishedContact"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "PublishedOrganizationIdentityData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/OrganizationIdentityBase"
+        }
+      ],
+      "properties": {
+        "contact": {
+          "$ref": "#/$defs/PublishedContact"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "PublishedPersonIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedPersonIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedOrganizationIdentity": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedOrganizationIdentityData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:identity.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedRates": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/RatesData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:rates.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedOfferData": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/OfferBase"
+        }
+      ],
+      "properties": {
+        "rates": {
+          "$ref": "#/$defs/PublishedRates"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "PublishedOffer": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/PublishedOfferData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:offer.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedAvailabilitySummary": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/AvailabilitySummaryData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:availability.summary.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedAvailabilityDetail": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/AvailabilityDetailData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:availability.detail.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/PublishedAvailabilitySummary"
+        },
+        "detail": {
+          "$ref": "#/$defs/PublishedAvailabilityDetail"
+        }
+      },
+      "minProperties": 1
+    },
+    "PublishedProof": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ProofData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:proof.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedReputationRedacted": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ReputationData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:reputation.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedReputationFull": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ReputationData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:reputation.full.read"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PublishedReputation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "redacted": {
+          "$ref": "#/$defs/PublishedReputationRedacted"
+        },
+        "full": {
+          "$ref": "#/$defs/PublishedReputationFull"
+        }
+      },
+      "minProperties": 1
+    },
+    "PublishedCareerFit": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/PublishedEnvelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/CareerFitData"
+            },
+            "scopes_required": {
+              "type": "array",
+              "contains": {
+                "const": "ohh:career_fit.read"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
