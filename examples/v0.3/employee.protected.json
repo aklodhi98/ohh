@@ -1,0 +1,69 @@
+{
+  "version": "0.3.0",
+  "resource": "https://harness.example.com/h/alex-morgan",
+  "sections": {
+    "https://harness.example.com/h/alex-morgan/sections/identity": {
+      "visibility": "permissioned",
+      "href": "https://harness.example.com/h/alex-morgan/sections/identity",
+      "scopes_required": [
+        "ohh:identity.read"
+      ],
+      "data": {
+        "handle": "alex-morgan",
+        "display_name": "Alex Morgan",
+        "time_zone": "Australia/Melbourne",
+        "locality": {
+          "city": "Melbourne",
+          "region": "VIC",
+          "country": "AU"
+        },
+        "contact": {
+          "visibility": "private",
+          "href": "https://harness.example.com/h/alex-morgan/sections/identity.contact",
+          "scopes_required": [
+            "ohh:contact.read"
+          ]
+        }
+      }
+    },
+    "https://harness.example.com/h/alex-morgan/sections/identity.contact": {
+      "visibility": "private",
+      "href": "https://harness.example.com/h/alex-morgan/sections/identity.contact",
+      "scopes_required": [
+        "ohh:contact.read"
+      ],
+      "data": {
+        "public_email": "alex@alex-morgan.example"
+      }
+    },
+    "https://harness.example.com/h/alex-morgan/sections/reputation.redacted": {
+      "visibility": "permissioned",
+      "href": "https://harness.example.com/h/alex-morgan/sections/reputation.redacted",
+      "scopes_required": [
+        "ohh:reputation.read"
+      ],
+      "data": {
+        "endorsements": [
+          {
+            "id": "end_9c41d2aa",
+            "statement": "Alex led our move to a shared design system and mentored three junior designers through it.",
+            "issuer": {
+              "name": "Priya S.",
+              "org": "Northwind"
+            },
+            "issued_at": "2026-06-30T00:00:00Z",
+            "redaction_level": "partial",
+            "provenance": {
+              "source": "attested",
+              "observed_at": "2026-06-30",
+              "issuer": {
+                "name": "Northwind",
+                "url": "https://northwind.example"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

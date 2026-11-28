@@ -1,0 +1,16 @@
+{
+  "version": "0.3.0",
+  "resource": "https://northwind.example/hiring-harness",
+  "sections": {
+    "https://northwind.example/hiring-harness/sections/identity.contact": {
+      "visibility": "private",
+      "href": "https://northwind.example/hiring-harness/sections/identity.contact",
+      "scopes_required": [
+        "ohh:contact.read"
+      ],
+      "data": {
+        "contact_form": "https://northwind.example/talent-contact"
+      }
+    }
+  }
+}

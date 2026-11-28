@@ -1,0 +1,66 @@
+{
+  "version": "0.3.0",
+  "resource": "https://careers-host.example/h/jordan-lee",
+  "sections": {
+    "https://careers-host.example/h/jordan-lee/sections/identity.contact": {
+      "visibility": "private",
+      "href": "https://careers-host.example/h/jordan-lee/sections/identity.contact",
+      "scopes_required": [
+        "ohh:contact.read"
+      ],
+      "data": {
+        "public_email": "jordan@jordan-lee.example"
+      }
+    },
+    "https://careers-host.example/h/jordan-lee/sections/career_fit": {
+      "visibility": "permissioned",
+      "href": "https://careers-host.example/h/jordan-lee/sections/career_fit",
+      "scopes_required": [
+        "ohh:career_fit.read"
+      ],
+      "data": {
+        "interests": {
+          "R": 22,
+          "I": 88,
+          "A": 41,
+          "S": 35,
+          "E": 30,
+          "C": 72,
+          "provenance": {
+            "source": "assessed",
+            "observed_at": "2026-09-14",
+            "issuer": {
+              "name": "Example Careers Service",
+              "url": "https://careers-service.example"
+            },
+            "method": "O*NET Interest Profiler Short Form"
+          }
+        },
+        "work_values": [
+          {
+            "name": "Learning",
+            "importance": 85,
+            "provenance": {
+              "source": "self_declared"
+            }
+          }
+        ],
+        "target_occupations": [
+          {
+            "name": "Data scientist",
+            "codes": [
+              {
+                "system": "onet-soc",
+                "code": "15-2051.00",
+                "label": "Data Scientists"
+              }
+            ],
+            "provenance": {
+              "source": "self_declared"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

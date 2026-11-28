@@ -1,0 +1,127 @@
+{
+  "version": "0.3.0",
+  "entity_type": "individual",
+  "profile": {
+    "kind": "job_seeker"
+  },
+  "identity": {
+    "visibility": "public",
+    "data": {
+      "handle": "jordan-lee",
+      "display_name": "Jordan Lee",
+      "tagline": "Data analyst moving into data science.",
+      "time_zone": "Europe/London",
+      "locality": {
+        "city": "Leeds",
+        "country": "GB"
+      },
+      "contact": {
+        "visibility": "private",
+        "href": "https://careers-host.example/h/jordan-lee/sections/identity.contact",
+        "scopes_required": [
+          "ohh:contact.read"
+        ]
+      }
+    }
+  },
+  "offer": {
+    "visibility": "public",
+    "data": {
+      "roles": [
+        {
+          "name": "Data scientist",
+          "codes": [
+            {
+              "system": "onet-soc",
+              "code": "15-2051.00",
+              "label": "Data Scientists"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "name": "SQL",
+          "level": "strong",
+          "provenance": {
+            "source": "self_declared"
+          }
+        },
+        {
+          "name": "Statistical modelling",
+          "level": "working",
+          "provenance": {
+            "source": "inferred",
+            "observed_at": "2026-10-02",
+            "method": "Skills extracted from CV by an AI model, reviewed by the owner"
+          }
+        }
+      ],
+      "working_preferences": {
+        "team_modes": [
+          "embedded"
+        ]
+      }
+    }
+  },
+  "availability": {
+    "summary": {
+      "visibility": "public",
+      "data": {
+        "status": "open",
+        "weekly_capacity_hours": 38,
+        "available_from": "2027-01-11"
+      }
+    }
+  },
+  "career_fit": {
+    "visibility": "permissioned",
+    "href": "https://careers-host.example/h/jordan-lee/sections/career_fit",
+    "scopes_required": [
+      "ohh:career_fit.read"
+    ]
+  },
+  "access": {
+    "resource": "https://careers-host.example/h/jordan-lee",
+    "resource_metadata": "https://careers-host.example/.well-known/oauth-protected-resource/h/jordan-lee"
+  },
+  "privacy": {
+    "default_visibility": "permissioned",
+    "indexing": {
+      "allow": true,
+      "robots_policy": "allow",
+      "allow_search_engines": true
+    },
+    "caching": {
+      "public_ttl_minutes": 1440,
+      "permissioned_ttl_minutes": 60,
+      "private_ttl_minutes": 0
+    },
+    "rate_limits": {
+      "anonymous_per_minute": 10,
+      "identified_per_minute": 120
+    },
+    "contact_protection": {
+      "expose_email": "never",
+      "expose_calendar_link": "permissioned",
+      "preferred_lead_routing": "email"
+    }
+  },
+  "consent": {
+    "required_for": [
+      "permissioned",
+      "private"
+    ],
+    "grant_modes": [
+      "one_time",
+      "timeboxed"
+    ],
+    "max_standing_grant_days": 30
+  },
+  "requester_policy": {
+    "require_requester_identity": true,
+    "require_purpose": true,
+    "require_scopes": true,
+    "deny_if_missing": true
+  }
+}

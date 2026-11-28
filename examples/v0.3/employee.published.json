@@ -1,0 +1,66 @@
+{
+  "version": "0.3.0",
+  "entity_type": "individual",
+  "profile": {
+    "kind": "employee"
+  },
+  "identity": {
+    "visibility": "permissioned",
+    "href": "https://harness.example.com/h/alex-morgan/sections/identity",
+    "scopes_required": [
+      "ohh:identity.read"
+    ]
+  },
+  "reputation": {
+    "redacted": {
+      "visibility": "permissioned",
+      "href": "https://harness.example.com/h/alex-morgan/sections/reputation.redacted",
+      "scopes_required": [
+        "ohh:reputation.read"
+      ]
+    }
+  },
+  "access": {
+    "resource": "https://harness.example.com/h/alex-morgan",
+    "resource_metadata": "https://harness.example.com/.well-known/oauth-protected-resource/h/alex-morgan"
+  },
+  "privacy": {
+    "default_visibility": "permissioned",
+    "indexing": {
+      "allow": false,
+      "robots_policy": "disallow",
+      "allow_search_engines": false
+    },
+    "caching": {
+      "public_ttl_minutes": 1440,
+      "permissioned_ttl_minutes": 60,
+      "private_ttl_minutes": 0
+    },
+    "rate_limits": {
+      "anonymous_per_minute": 10,
+      "identified_per_minute": 120
+    },
+    "contact_protection": {
+      "expose_email": "never",
+      "expose_calendar_link": "never",
+      "preferred_lead_routing": "email"
+    }
+  },
+  "consent": {
+    "required_for": [
+      "permissioned",
+      "private"
+    ],
+    "grant_modes": [
+      "one_time",
+      "timeboxed"
+    ],
+    "max_standing_grant_days": 30
+  },
+  "requester_policy": {
+    "require_requester_identity": true,
+    "require_purpose": true,
+    "require_scopes": true,
+    "deny_if_missing": true
+  }
+}
