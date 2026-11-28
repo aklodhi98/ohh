@@ -120,3 +120,17 @@ test('migrates a long signature proof without exceeding the method limit', () =>
   assert.equal(resolved.reputation.redacted.data.endorsements[0].provenance.method, 'signature');
   assert.ok(warnings.some((w) => w.includes('end_2f1a9c3d') && w.includes('proof')));
 });
+
+test('a root base URL gets metadata with no trailing slash', () => {
+  for (const root of ['https://harness.example.com', 'https://harness.example.com/']) {
+    const { access } = migrate(structuredClone(v02), { baseUrl: root }).published;
+    assert.equal(access.resource, 'https://harness.example.com');
+    assert.equal(access.resource_metadata, 'https://harness.example.com/.well-known/oauth-protected-resource');
+  }
+});
+
+test('rejects a base URL with a query or fragment', () => {
+  for (const bad of ['https://h.example/x?a=1', 'https://h.example/x#top']) {
+    assert.throws(() => migrate(structuredClone(v02), { baseUrl: bad }), /query or fragment/);
+  }
+});

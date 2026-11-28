@@ -50,7 +50,9 @@ const reputationData = (warnings) => (data = {}) => ({
 export function migrate(v02, { baseUrl }) {
   const base = new URL(baseUrl);
   if (base.protocol !== 'https:') throw new Error(`baseUrl must use https: ${baseUrl}`);
-  const resource = baseUrl.replace(/\/$/, '');
+  if (base.search || base.hash) throw new Error(`baseUrl must not have a query or fragment: ${baseUrl}`);
+  const path = base.pathname.replace(/\/+$/, '');
+  const resource = `${base.origin}${path}`;
   const warnings = [];
   const sections = {};
   let hasProtected = false;
@@ -104,7 +106,8 @@ export function migrate(v02, { baseUrl }) {
   if (hasProtected) {
     published.access = {
       resource,
-      resource_metadata: `${base.origin}/.well-known/oauth-protected-resource${new URL(resource).pathname}`,
+      // RFC 9728 section 3.1: insert the well-known segment between the host and the path.
+      resource_metadata: `${base.origin}/.well-known/oauth-protected-resource${path}`,
     };
   }
 
