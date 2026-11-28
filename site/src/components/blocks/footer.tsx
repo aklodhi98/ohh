@@ -55,7 +55,7 @@ export function Footer() {
             <a href={links.license} className="underline underline-offset-4">
               Apache License 2.0
             </a>{" "}
-            and maintained independently by{" "}
+            and maintained by{" "}
             <a href={links.maintainer} className="underline underline-offset-4">
               Adnan Lodhi
             </a>

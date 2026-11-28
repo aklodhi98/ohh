@@ -1,6 +1,6 @@
 # Governance
 
-The Open Hiring Harness is an independent open specification, maintained by [Adnan Lodhi](https://github.com/aklodhi98). The maintainer looks after the repository, the site at [openhiringharness.org](https://openhiringharness.org) and the release process. No company owns or sponsors it.
+The Open Hiring Harness is an open specification maintained by [Adnan Lodhi](https://github.com/aklodhi98). The maintainer looks after the repository, the site at [openhiringharness.org](https://openhiringharness.org) and the release process.
 
 ## Commitments
 

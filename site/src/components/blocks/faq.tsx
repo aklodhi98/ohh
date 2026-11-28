@@ -24,7 +24,7 @@ const questions = [
   {
     question: "Do I need a particular company's software to use a harness?",
     answer:
-      "No. The specification is open under the Apache License 2.0, and nothing in it needs any one company's software or accounts. It is maintained independently, and no company owns or sponsors it.",
+      "No. The specification is open under the Apache License 2.0, and nothing in it needs any one company's software or accounts.",
   },
   {
     question: "Does OHH score or rank people?",

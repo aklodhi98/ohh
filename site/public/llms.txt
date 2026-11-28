@@ -4,7 +4,7 @@
 
 ## What this is
 
-The Open Hiring Harness (OHH) is a data specification, not a platform. A harness describes a person's professional offer and record (identity, roles, skills, rates, availability, proof, reputation and career fit) together with the rules for who may read what. Organisations that hire can publish one too. It is maintained independently by Adnan Lodhi and licensed under Apache 2.0. No company owns or sponsors it.
+The Open Hiring Harness (OHH) is a data specification, not a platform. A harness describes a person's professional offer and record (identity, roles, skills, rates, availability, proof, reputation and career fit) together with the rules for who may read what. Organisations that hire can publish one too. It is maintained by Adnan Lodhi and licensed under Apache 2.0.
 
 ## Status
 

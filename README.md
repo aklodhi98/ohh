@@ -349,7 +349,7 @@ If you've ever thought *"My agent should be able to find work on its own"* — t
 
 ## Contributing
 
-This is an independent open standards project, maintained by [Adnan Lodhi](https://github.com/aklodhi98). See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
+This is an open standards project, maintained by [Adnan Lodhi](https://github.com/aklodhi98). See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
 
 Contributions are welcome in the form of:
 - schema improvements
