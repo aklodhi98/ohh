@@ -91,3 +91,32 @@ test('keeps a public rates section inline', () => {
 test('rejects a non-https base URL', () => {
   assert.throws(() => migrate(structuredClone(v02), { baseUrl: 'http://harness.example.com/h/x' }), /https/);
 });
+
+const withEndorsementIssuer = (issuer) => {
+  const input = structuredClone(v02);
+  input.reputation.redacted.data.endorsements[0].issuer = issuer;
+  return input;
+};
+
+test('migrates an endorsement whose issuer is fully redacted', () => {
+  const { published, protected: protectedFile, warnings } = run(withEndorsementIssuer({ name: '', org: '' }));
+  const resolved = resolveHarness(published, protectedFile);
+  valid(v.resolved, resolved);
+  assert.equal(resolved.reputation.redacted.data.endorsements[0].provenance.issuer.name, 'Unnamed issuer');
+  assert.ok(warnings.some((w) => w.includes('end_2f1a9c3d')));
+});
+
+test('migrates an endorsement with a one-character issuer name', () => {
+  const { published, protected: protectedFile } = run(withEndorsementIssuer({ name: 'J', org: '' }));
+  valid(v.resolved, resolveHarness(published, protectedFile));
+});
+
+test('migrates a long signature proof without exceeding the method limit', () => {
+  const proof = 'x'.repeat(300);
+  const input = withEndorsementIssuer({ name: 'Jane D.', org: 'Acme', verification: { method: 'signature', proof } });
+  const { published, protected: protectedFile, warnings } = run(input);
+  const resolved = resolveHarness(published, protectedFile);
+  valid(v.resolved, resolved);
+  assert.equal(resolved.reputation.redacted.data.endorsements[0].provenance.method, 'signature');
+  assert.ok(warnings.some((w) => w.includes('end_2f1a9c3d') && w.includes('proof')));
+});

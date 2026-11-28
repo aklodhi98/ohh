@@ -18,19 +18,32 @@ export const SCOPES = {
 const SELF_DECLARED = Object.freeze({ source: 'self_declared' });
 const selfDeclared = (items = []) => items.map((item) => ({ ...item, provenance: { ...SELF_DECLARED } }));
 
-function endorsement({ issuer, ...rest }) {
+const METHOD_MAX = 240; // Provenance.method maxLength in the v0.3 schema.
+
+function endorsement({ issuer, ...rest }, warnings) {
   const { verification, ...issuerRest } = issuer;
-  const provenance = { source: 'attested', issuer: { name: issuerRest.org || issuerRest.name } };
+  let issuerName = (issuerRest.org || issuerRest.name || '').trim();
+  if (issuerName.length < 2) {
+    warnings.push(`Endorsement ${rest.id}: issuer name "${issuerName}" is too short for v0.3; recorded as "Unnamed issuer".`);
+    issuerName = 'Unnamed issuer';
+  }
+  const provenance = { source: 'attested', issuer: { name: issuerName } };
   if (verification && verification.method && verification.method !== 'none') {
-    provenance.method = verification.proof ? `${verification.method}: ${verification.proof}` : verification.method;
+    const withProof = verification.proof ? `${verification.method}: ${verification.proof}` : verification.method;
+    if (withProof.length <= METHOD_MAX) {
+      provenance.method = withProof;
+    } else {
+      provenance.method = verification.method;
+      warnings.push(`Endorsement ${rest.id}: the ${verification.method} proof is too long for provenance.method and was dropped; keep it with the host.`);
+    }
   }
   if (rest.issued_at) provenance.observed_at = rest.issued_at.slice(0, 10);
   return { ...rest, issuer: issuerRest, provenance };
 }
 
-const reputationData = (data = {}) => ({
+const reputationData = (warnings) => (data = {}) => ({
   ...data,
-  endorsements: (data.endorsements ?? []).map(endorsement),
+  endorsements: (data.endorsements ?? []).map((e) => endorsement(e, warnings)),
   claims: selfDeclared(data.claims),
 });
 
@@ -85,8 +98,8 @@ export function migrate(v02, { baseUrl }) {
   }
   if (v02.reputation) {
     published.reputation = {};
-    if (v02.reputation.redacted) published.reputation.redacted = envelope(v02.reputation.redacted, 'reputation.redacted', reputationData);
-    if (v02.reputation.full) published.reputation.full = envelope(v02.reputation.full, 'reputation.full', reputationData);
+    if (v02.reputation.redacted) published.reputation.redacted = envelope(v02.reputation.redacted, 'reputation.redacted', reputationData(warnings));
+    if (v02.reputation.full) published.reputation.full = envelope(v02.reputation.full, 'reputation.full', reputationData(warnings));
   }
   if (hasProtected) {
     published.access = {
