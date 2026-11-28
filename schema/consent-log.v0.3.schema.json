@@ -338,6 +338,40 @@
               }
             }
           }
+        },
+        {
+          "description": "identity.contact is always granted by the owner, never by a delegate or a standing rule.",
+          "if": {
+            "type": "object",
+            "required": [
+              "outcome",
+              "decided_by"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "granted"
+              },
+              "decided_by": {
+                "enum": [
+                  "delegate",
+                  "standing_rule"
+                ]
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "sections": {
+                "type": "array",
+                "not": {
+                  "contains": {
+                    "const": "identity.contact"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }

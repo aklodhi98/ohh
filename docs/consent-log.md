@@ -50,9 +50,11 @@ The consent log is not a file on the owner's domain, and the harness does not po
 `decided_by` values:
 
 - `owner`: the owner decided.
-- `standing_rule`: one of the owner's standing rules in the authorization server decided. This never applies to `private` sections.
+- `standing_rule`: one of the owner's standing rules in the authorization server decided. This never applies to `private` sections or `identity.contact`.
 - `delegate`: an app holding `ohh:grants.manage` decided, within the owner's standing rules. A delegate can never approve `private` sections or `identity.contact`.
 - `requester`: the requester revoked its own token ([RFC 7009](https://www.rfc-editor.org/rfc/rfc7009)). Only used for revocations.
+
+The schema rejects a `granted` receipt for `identity.contact` decided by a delegate or a standing rule. It can't check the `private` rule, because receipts name sections, not their visibility.
 
 ## Migrating from v0.2
 
