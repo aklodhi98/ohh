@@ -1,0 +1,90 @@
+{
+  "version": "0.3.0",
+  "harness": "https://harness.example.com/h/adnanlodhi",
+  "receipts": [
+    {
+      "receipt_id": "cr_8f4c2b19",
+      "grant_id": "gr_51d0a7e3",
+      "outcome": "granted",
+      "decided_at": "2026-12-01T10:05:00Z",
+      "requester_client_id": "https://agents.example/clients/kestrel-search",
+      "requester_domain": "agents.example",
+      "requester_domain_verified": true,
+      "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+      "requester_type": "recruiter",
+      "is_agent": true,
+      "on_behalf_of": {
+        "name": "Kestrel Search",
+        "harness": "https://kestrel-search.example/.well-known/hiring-harness.json"
+      },
+      "client": {
+        "name": "ClientCo",
+        "harness": "https://clientco.example/.well-known/hiring-harness.json"
+      },
+      "on_behalf_of_confirmed": true,
+      "sections": [
+        "offer.rates",
+        "reputation.redacted"
+      ],
+      "decided_by": "delegate",
+      "delegate_client_id": "https://assistant.example/clients/owner-agent",
+      "scopes": [
+        "ohh:rates.read",
+        "ohh:reputation.read"
+      ],
+      "expires_at": "2026-12-08T10:05:00Z"
+    },
+    {
+      "receipt_id": "cr_a3e91f02",
+      "grant_id": "gr_c2b7f914",
+      "outcome": "refused",
+      "decided_at": "2026-12-01T18:40:00Z",
+      "requester_client_id": "https://agents.example/clients/kestrel-search",
+      "requester_domain": "agents.example",
+      "requester_domain_verified": true,
+      "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+      "requester_type": "recruiter",
+      "is_agent": true,
+      "on_behalf_of": {
+        "name": "Kestrel Search",
+        "harness": "https://kestrel-search.example/.well-known/hiring-harness.json"
+      },
+      "client": {
+        "name": "ClientCo",
+        "harness": "https://clientco.example/.well-known/hiring-harness.json"
+      },
+      "on_behalf_of_confirmed": true,
+      "sections": [
+        "identity.contact"
+      ],
+      "decided_by": "owner"
+    },
+    {
+      "receipt_id": "cr_d7720b5c",
+      "grant_id": "gr_00000000",
+      "outcome": "revoked",
+      "decided_at": "2026-12-03T08:00:00Z",
+      "requester_client_id": "https://agents.example/clients/kestrel-search",
+      "requester_domain": "agents.example",
+      "requester_domain_verified": true,
+      "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
+      "requester_type": "recruiter",
+      "is_agent": true,
+      "on_behalf_of": {
+        "name": "Kestrel Search",
+        "harness": "https://kestrel-search.example/.well-known/hiring-harness.json"
+      },
+      "client": {
+        "name": "ClientCo",
+        "harness": "https://clientco.example/.well-known/hiring-harness.json"
+      },
+      "on_behalf_of_confirmed": true,
+      "sections": [
+        "offer.rates",
+        "reputation.redacted"
+      ],
+      "decided_by": "owner",
+      "revoked_at": "2026-12-03T08:00:00Z"
+    }
+  ]
+}

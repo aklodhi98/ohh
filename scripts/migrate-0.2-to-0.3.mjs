@@ -30,7 +30,18 @@ const { 'base-url': baseUrl, 'out-dir': outDir } = args.values;
 if (!input || !baseUrl || !outDir || args.positionals.length !== 1) die(usage);
 
 const v = loadValidators();
-const v02 = JSON.parse(readFileSync(input, 'utf8'));
+let text;
+try {
+  text = readFileSync(input, 'utf8');
+} catch (error) {
+  die(error.code === 'ENOENT' ? `${input}: file not found` : `${input}: can't read the file (${error.code ?? error.message})`);
+}
+let v02;
+try {
+  v02 = JSON.parse(text);
+} catch (error) {
+  die(`${input} is not valid JSON: ${error.message.split('\n')[0]}`);
+}
 if (!v.v02(v02)) die(`${input} is not a valid v0.2 harness:\n  ${v.ajv.errorsText(v.v02.errors, { separator: '\n  ' })}`);
 
 let result;

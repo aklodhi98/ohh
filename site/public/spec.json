@@ -38,7 +38,7 @@
     {
       "type": "individual",
       "description": "A person publishing their professional record",
-      "status": "stable",
+      "status": "experimental",
       "profile_kinds": [
         "independent",
         "job_seeker",
@@ -48,7 +48,7 @@
     {
       "type": "organization",
       "description": "An employer or recruiter publishing its own harness",
-      "status": "stable",
+      "status": "experimental",
       "profile_kinds": [
         "employer",
         "recruiter"

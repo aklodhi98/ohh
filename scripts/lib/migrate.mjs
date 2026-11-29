@@ -15,6 +15,20 @@ export const SCOPES = {
   career_fit: 'ohh:career_fit.read',
 };
 
+// The v0.2 scope each section used, which SCOPES replaces. Any other v0.2 scope
+// has no ohh: equivalent and is dropped with a warning.
+const V02_SCOPES = {
+  identity: 'read:identity',
+  'identity.contact': 'read:contact',
+  offer: 'read:offer',
+  'offer.rates': 'read:rates',
+  'availability.summary': 'read:availability_summary',
+  'availability.detail': 'read:availability_detail',
+  proof: 'read:proof',
+  'reputation.redacted': 'read:reputation_redacted',
+  'reputation.full': 'read:reputation_full',
+};
+
 const SELF_DECLARED = Object.freeze({ source: 'self_declared' });
 const selfDeclared = (items = []) => items.map((item) => ({ ...item, provenance: { ...SELF_DECLARED } }));
 
@@ -59,7 +73,15 @@ export function migrate(v02, { baseUrl }) {
 
   // Converts a v0.2 envelope: public stays inline, anything else becomes a reference.
   const envelope = (env, name, mapData = (d) => d) => {
-    const { visibility, cache_ttl_minutes: ttl, data } = env;
+    const { visibility, cache_ttl_minutes: ttl, data, scopes_required: oldScopes = [] } = env;
+    for (const scope of oldScopes) {
+      if (visibility !== 'public' && scope === V02_SCOPES[name]) continue;
+      warnings.push(
+        visibility === 'public'
+          ? `Section ${name}: scope "${scope}" dropped, because public sections have no scopes in v0.3.`
+          : `Section ${name}: scope "${scope}" has no ohh: equivalent and was dropped; only ${SCOPES[name]} is kept.`,
+      );
+    }
     const ttlField = ttl === undefined ? {} : { cache_ttl_minutes: ttl };
     if (visibility === 'public') return { visibility, ...ttlField, data: mapData(data) };
     hasProtected = true;

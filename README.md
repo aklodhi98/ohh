@@ -133,7 +133,7 @@ The specification is designed to work well with AI agents (e.g. via MCP):
 
 - agents can read structured resources
 - agents can request permissioned access
-- agents can invoke tools (quotes, booking holds, endorsements)
+- agents will be able to take actions such as requesting a quote, holding time or submitting an endorsement (the scopes are reserved in v0.3, but the actions aren't defined yet)
 - agents must respect declared policies
 
 AI systems are treated as *requesters*, not privileged actors.
@@ -156,34 +156,33 @@ We propose two levels of agent participation.
 
 ### Level 1: The delegated agent — *your AI associate*
 
-This is real today.
+v0.3 defines the delegate role. How a delegate works day to day is up to each host.
 
-You're a data engineer. You're good at what you do, but you're tired of fielding the same screening questions from recruiters, responding to "quick call?" emails at 11pm, and copy-pasting your rates into yet another intake form. So you publish your harness — and you configure a delegate.
+You're a data engineer. You're good at what you do, but you're tired of fielding the same screening questions from recruiters, responding to "quick call?" emails at 11pm, and copy-pasting your rates into yet another intake form. So you publish your harness, and you make your own AI agent a delegate.
 
-Your delegate is an AI agent that sits at your front door. It's declared in your harness, so anyone who discovers you knows it's there, what it can do, and what it can't. It's not pretending to be you. It's explicitly identified as your agent, operating under your rules.
+A delegate is an app you authorise on your host with the scope `ohh:grants.manage`. It isn't listed in your harness, and it doesn't pretend to be you. It works through your host, under the standing rules you set there, and every decision it makes is recorded in the receipt.
 
 **Here's what that looks like in practice:**
 
 A recruiting platform's agent discovers your harness at `/.well-known/hiring-harness.json`. It reads your public profile: data engineering, Python and Spark, available 20 hours a week. Good fit. It wants your rates.
 
-Your delegate handles the consent flow. The recruiter's agent identifies itself, states its purpose ("evaluating fit for a 3-month data pipeline build"), and requests the `ohh:rates.read` scope. Your delegate checks: is this within the pre-approved parameters? Yes — it's a recognised platform, the purpose is clear, and the scope is standard. It approves a time-boxed grant, and the recruiter's agent reads your rates.
+The recruiter's agent asks your host for access. It identifies itself, says it's an agent and who it acts for, states its purpose ("evaluating fit for a 3-month data pipeline build"), and requests the `ohh:rates.read` scope. Your delegate sees the pending request and checks it against your standing rules: a recognised platform, a clear purpose, a `permissioned` section. It approves a time-limited grant, and the recruiter's agent reads your rates.
 
-The recruiter's agent comes back with a quote request: "Can you do a 4-week engagement starting March 15, 20 hours/week, focused on pipeline migration?" Your delegate checks your availability, confirms no blackout conflicts, calculates the quote against your rate rules (standard rate, no urgency surcharge), and responds: "$9,600 AUD, subject to scoping call."
+The recruiter's agent wants a scoping call next, so it asks for your contact details. Your delegate can't approve that. Requests for `identity.contact`, and for any `private` section, always come to you. You approve it, and the call gets booked.
 
-Then it books the scoping call through your calendar link.
+**You show up to the call.** Up to then you made one decision. Discovery, qualification and access to your rates were handled under your rules, and every step is in your receipts.
 
-**You show up to the call.** That's the first moment a human was needed. Everything before it — discovery, qualification, consent, quoting, scheduling — was handled by your agent, transparently, under your declared rules.
+Quoting comes later. A quote request ("Can you do a 4-week engagement starting March 15, 20 hours a week?") would let your delegate answer from your rate rules and availability. v0.3 reserves the scope `ohh:quote.request`, but it doesn't define the request yet. Holding time on your calendar (`ohh:hold.request`) is reserved in the same way.
 
 Your delegate *cannot*:
 - accept engagements on your behalf
-- negotiate outside your rate rules
-- share private data without your approval
+- approve access to your contact details or any `private` section
+- grant access beyond your standing rules
 - pretend to be you
 
-It *must*:
-- identify itself as an AI agent
-- disclose its limitations
-- offer human escalation at any point
+When it makes requests to other harnesses for you, for example to an employer's, it *must*:
+- say it's an AI agent
+- name you as the person it acts for
 
 You keep your reputation. You keep liability. The agent just handled the operational overhead that was eating your evenings.
 

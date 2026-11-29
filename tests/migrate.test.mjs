@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { migrate } from '../scripts/lib/migrate.mjs';
 import { resolveHarness } from '../scripts/lib/resolve.mjs';
@@ -134,3 +135,108 @@ test('rejects a base URL with a query or fragment', () => {
     assert.throws(() => migrate(structuredClone(v02), { baseUrl: bad }), /query or fragment/);
   }
 });
+
+test('warns when a custom v0.2 scope is dropped', () => {
+  const input = structuredClone(v02);
+  input.offer.rates.scopes_required = ['read:rates', 'x-acme:rates.negotiate'];
+  const { published, warnings } = run(input);
+  assert.deepEqual(published.offer.data.rates.scopes_required, ['ohh:rates.read']);
+  const dropped = warnings.filter((w) => w.includes('x-acme:rates.negotiate'));
+  assert.equal(dropped.length, 1);
+  assert.match(dropped[0], /offer\.rates/);
+  assert.ok(!warnings.some((w) => w.includes('"read:rates"')), 'the standard scope has an ohh: equivalent');
+});
+
+test('warns when a public v0.2 section lists scopes', () => {
+  const input = structuredClone(v02);
+  input.proof.scopes_required = ['read:portfolio'];
+  const { warnings } = run(input);
+  assert.ok(warnings.some((w) => w.includes('read:portfolio') && w.includes('proof')));
+});
+
+test('the stock v0.2 example drops no scopes', () => {
+  assert.ok(!run().warnings.some((w) => w.includes('scope')));
+});
+
+test('migrates a private proof section', () => {
+  const input = structuredClone(v02);
+  input.proof.visibility = 'private';
+  const { published, protected: protectedFile } = run(input);
+  valid(v.published, published);
+  assert.deepEqual(published.proof, {
+    visibility: 'private',
+    ...(v02.proof.cache_ttl_minutes === undefined ? {} : { cache_ttl_minutes: v02.proof.cache_ttl_minutes }),
+    href: `${baseUrl}/sections/proof`,
+    scopes_required: ['ohh:proof.read'],
+  });
+  const resolved = resolveHarness(published, protectedFile);
+  valid(v.resolved, resolved);
+  assert.equal(resolved.proof.data.case_studies.length, v02.proof.data.case_studies.length);
+  for (const study of resolved.proof.data.case_studies) assert.deepEqual(study.provenance, { source: 'self_declared' });
+});
+
+// Every valid v0.2 harness in the repository, plus versions with every envelope
+// made permissioned or private. Nothing from a non-public envelope's data may
+// reach the published file, unless the same value is also public in the input.
+const ENVELOPES = [
+  ['identity', 'contact'],
+  ['offer', 'rates'],
+  ['availability', 'summary'],
+  ['availability', 'detail'],
+  ['proof'],
+  ['reputation', 'redacted'],
+  ['reputation', 'full'],
+];
+const getPath = (obj, path) => path.reduce((node, key) => node?.[key], obj);
+const leaves = (node, out = new Set()) => {
+  if (Array.isArray(node)) node.forEach((item) => leaves(item, out));
+  else if (node !== null && typeof node === 'object') Object.values(node).forEach((item) => leaves(item, out));
+  else if (typeof node === 'number' || (typeof node === 'string' && node.length >= 3)) out.add(JSON.stringify(node));
+  return out;
+};
+const leakCheck = (input) => {
+  const secrets = new Set();
+  const publicPart = structuredClone(input);
+  for (const path of ENVELOPES) {
+    const env = getPath(input, path);
+    if (!env || env.visibility === 'public') continue;
+    leaves(env.data, secrets);
+    delete getPath(publicPart, path).data;
+  }
+  const alsoPublic = leaves(publicPart);
+  const published = run(input).published;
+  const publishedLeaves = leaves(published);
+  const publishedText = JSON.stringify(published);
+  // Every value is compared with the published file's values. Strings of 12 or
+  // more characters are also searched for inside its text, so data folded into
+  // a longer string is caught; shorter ones, such as a rate unit "day", are
+  // ordinary words that public text may use too.
+  const found = (value) =>
+    publishedLeaves.has(value) || (value.startsWith('"') && value.length - 2 >= 12 && publishedText.includes(value.slice(1, -1)));
+  return [...secrets].filter((value) => !alsoPublic.has(value) && found(value)).map((value) => JSON.parse(value));
+};
+const v02Harnesses = ['examples', 'tests/v0.2/valid']
+  .flatMap((dir) => {
+    try {
+      return readdirSync(new URL(`../${dir}`, import.meta.url)).map((f) => `${dir}/${f}`);
+    } catch {
+      return [];
+    }
+  })
+  .filter((f) => f.endsWith('.json'))
+  .filter((f) => v.v02(readJson(f)));
+
+test('finds the v0.2 harnesses to leak-check', () => {
+  assert.ok(v02Harnesses.includes('examples/harness.v0.2.example.json'), v02Harnesses.join(', '));
+});
+
+for (const file of v02Harnesses) {
+  for (const visibility of [null, 'permissioned', 'private']) {
+    test(`no non-public value leaks: ${file}${visibility ? `, every envelope ${visibility}` : ''}`, () => {
+      const input = readJson(file);
+      if (visibility) for (const path of ENVELOPES) if (getPath(input, path)) getPath(input, path).visibility = visibility;
+      assert.ok(v.v02(input), v.ajv.errorsText(v.v02.errors));
+      assert.deepEqual(leakCheck(input), []);
+    });
+  }
+}

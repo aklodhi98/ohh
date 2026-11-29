@@ -2,8 +2,8 @@
   "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
   "requester_type": "recruiter",
   "on_behalf_of": {
-    "name": "Northwind Talent",
-    "harness": "https://northwind-talent.example/.well-known/hiring-harness.json"
+    "name": "Kestrel Search",
+    "harness": "https://kestrel-search.example/.well-known/hiring-harness.json"
   },
   "client": {
     "name": "ClientCo",

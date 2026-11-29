@@ -13,8 +13,21 @@ const isReference = (node) =>
   node.visibility !== undefined &&
   node.visibility !== 'public';
 
+const sameScopes = (a = [], b = []) => {
+  const left = [...new Set(a)].sort();
+  const right = [...new Set(b)].sort();
+  return left.length === right.length && left.every((scope, i) => scope === right[i]);
+};
+
 export function resolveHarness(published, protectedFile) {
   const sections = protectedFile?.sections ?? {};
+  const resource = published?.access?.resource;
+  if (protectedFile && resource !== undefined && protectedFile.resource !== resource) {
+    throw new Error(`Protected sections file is for ${protectedFile.resource} but the harness's access.resource is ${resource}`);
+  }
+  if (protectedFile && published?.version !== undefined && protectedFile.version !== published.version) {
+    throw new Error(`Protected sections file has version ${protectedFile.version} but the harness has version ${published.version}`);
+  }
   const used = new Set();
 
   const walk = (node) => {
@@ -29,6 +42,14 @@ export function resolveHarness(published, protectedFile) {
       if (section.visibility !== node.visibility) {
         throw new Error(
           `Protected section ${node.href} has visibility "${section.visibility}" but the reference says "${node.visibility}"`,
+        );
+      }
+      if (section.href !== node.href) {
+        throw new Error(`Protected section served at ${node.href} names a different href: ${section.href}`);
+      }
+      if (!sameScopes(section.scopes_required, node.scopes_required)) {
+        throw new Error(
+          `Protected section ${node.href} has scopes_required [${(section.scopes_required ?? []).join(', ')}] but the reference says [${(node.scopes_required ?? []).join(', ')}]`,
         );
       }
       if (used.has(node.href)) throw new Error(`Protected section ${node.href} is referenced more than once`);

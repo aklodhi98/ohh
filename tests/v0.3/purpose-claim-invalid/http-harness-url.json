@@ -3,8 +3,8 @@
   "requester_type": "recruiter",
   "is_agent": true,
   "on_behalf_of": {
-    "name": "Northwind Talent",
-    "harness": "http://northwind-talent.example/.well-known/hiring-harness.json"
+    "name": "Kestrel Search",
+    "harness": "http://kestrel-search.example/.well-known/hiring-harness.json"
   },
   "client": {
     "name": "ClientCo",
