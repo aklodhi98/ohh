@@ -55,7 +55,6 @@ export async function fetchText(url, { fetchImpl = fetch, limit = maxBytes, time
     for await (const chunk of response.body) {
       size += chunk.length;
       if (size > limit) {
-        await response.body.cancel?.();
         throw new Error(`the response is larger than ${limit} bytes`);
       }
       chunks.push(chunk);

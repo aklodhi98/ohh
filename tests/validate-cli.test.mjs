@@ -84,7 +84,7 @@ test('no argument prints usage, exit 1', () => {
   assert.match(stderr, /Usage/);
 });
 
-test('fetchText enforces the size limit and refuses redirects', async () => {
+test('fetchText enforces the size limit and rejects bad responses', async () => {
   const big = async () => new Response('x'.repeat(100));
   await assert.rejects(fetchText('https://h.example/a.json', { fetchImpl: big, limit: 10 }), /larger than 10 bytes/);
   const ok = async () => new Response('{"a":1}');
