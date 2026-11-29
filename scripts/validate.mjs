@@ -2,6 +2,7 @@
 // and every fixture in an *invalid* folder is rejected by its schema.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkConsentLog } from './lib/consent-log.mjs';
 import { resolveExample } from './lib/examples.mjs';
 import { loadValidators, readJson, root } from './lib/schemas.mjs';
 
@@ -97,6 +98,27 @@ if (validators.served) {
       if (validators.served(section)) console.log(`ok   ${file} ${href.split('/').pop()} (v0.3 served section)`);
       else fail(`${file} ${href} should be a valid served section:\n  ${errors(validators.served)}`);
     }
+  }
+}
+
+// Consent log checks that compare fields with each other. Each file in
+// consent-log-checks-invalid must pass the schema and fail the rule its name gives.
+if (validators.consentLog) {
+  for (const file of ['examples/v0.3/consent-log.json']) {
+    const problems = checkConsentLog(readJson(file));
+    if (problems.length === 0) console.log(`ok   ${file} (v0.3 consent log checks)`);
+    else fail(`${file} should pass the consent log checks:\n  ${problems.map((p) => p.message).join('\n  ')}`);
+  }
+  for (const file of jsonFiles('tests/v0.3/consent-log-checks-invalid')) {
+    const log = readJson(file);
+    const rule = file.split('/').pop().replace('.json', '');
+    if (!validators.consentLog(log)) {
+      fail(`${file} must pass the consent log schema, so only the ${rule} check rejects it:\n  ${errors(validators.consentLog)}`);
+      continue;
+    }
+    const rules = checkConsentLog(log).map((p) => p.rule);
+    if (rules.length === 1 && rules[0] === rule) console.log(`ok   ${file} rejected by ${rule} (v0.3 consent log checks)`);
+    else fail(`${file} should be rejected by ${rule} alone, got: ${rules.join(', ') || 'no problems'}`);
   }
 }
 
