@@ -7,15 +7,15 @@
       "grant_id": "gr_c2b7f914",
       "outcome": "refused",
       "decided_at": "2026-12-01T18:40:00Z",
-      "requester_client_id": "https://agents.example/clients/northwind-recruiting",
+      "requester_client_id": "https://agents.example/clients/kestrel-search",
       "requester_domain": "agents.example",
       "requester_domain_verified": true,
       "purpose": "Evaluate fit for a 3-month data pipeline build for ClientCo",
       "requester_type": "recruiter",
       "is_agent": true,
       "on_behalf_of": {
-        "name": "Northwind Talent",
-        "harness": "https://northwind-talent.example/.well-known/hiring-harness.json"
+        "name": "Kestrel Search",
+        "harness": "https://kestrel-search.example/.well-known/hiring-harness.json"
       },
       "client": {
         "name": "ClientCo",

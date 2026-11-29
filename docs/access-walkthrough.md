@@ -5,7 +5,7 @@ This walkthrough follows one request through v0.3 access, from a requester with 
 **The parties**
 
 - **The owner:** Adnan, whose harness is [`examples/v0.3/independent.published.json`](../examples/v0.3/independent.published.json). His host serves the protected resource at `https://harness.example.com/h/adnanlodhi` and runs the authorization server at `https://as.harness.example.com`.
-- **The requester:** an AI agent run by `agents.example` for Northwind Talent, a recruiter, which is recruiting for ClientCo. Its `client_id` is `https://agents.example/clients/northwind-recruiting`, a [Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/), so the owner sees `agents.example` as a verified domain.
+- **The requester:** an AI agent run by `agents.example` for Kestrel Search, a recruiter, which is recruiting for ClientCo. Its `client_id` is `https://agents.example/clients/kestrel-search`, a [Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/), so the owner sees `agents.example` as a verified domain.
 - **What it wants:** the day rate, `offer.rates`, which the harness marks `permissioned`.
 
 HTTP exchanges below are trimmed to the parts that matter.
@@ -81,9 +81,9 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Auma-ticket
 &ticket=016f84e8-f9b9-11e0-bd6f-0021cc6004de
 &claim_token_format=https%3A%2F%2Fopenhiringharness.org%2Fclaims%2Fpurpose
-&claim_token=eyJwdXJwb3NlIjoiRXZhbHVhdGUgZml0IGZvciBhIDMtbW9udGggZGF0YSBwaXBlbGluZSBidWlsZCBmb3IgQ2xpZW50Q28iLCJyZXF1ZXN0ZXJfdHlwZSI6InJlY3J1aXRlciIsImlzX2FnZW50Ijp0cnVlLCJvbl9iZWhhbGZfb2YiOnsibmFtZSI6Ik5vcnRod2luZCBUYWxlbnQiLCJoYXJuZXNzIjoiaHR0cHM6Ly9ub3J0aHdpbmQtdGFsZW50LmV4YW1wbGUvLndlbGwta25vd24vaGlyaW5nLWhhcm5lc3MuanNvbiJ9LCJjbGllbnQiOnsibmFtZSI6IkNsaWVudENvIiwiaGFybmVzcyI6Imh0dHBzOi8vY2xpZW50Y28uZXhhbXBsZS8ud2VsbC1rbm93bi9oaXJpbmctaGFybmVzcy5qc29uIn19
+&claim_token=eyJwdXJwb3NlIjoiRXZhbHVhdGUgZml0IGZvciBhIDMtbW9udGggZGF0YSBwaXBlbGluZSBidWlsZCBmb3IgQ2xpZW50Q28iLCJyZXF1ZXN0ZXJfdHlwZSI6InJlY3J1aXRlciIsImlzX2FnZW50Ijp0cnVlLCJvbl9iZWhhbGZfb2YiOnsibmFtZSI6Iktlc3RyZWwgU2VhcmNoIiwiaGFybmVzcyI6Imh0dHBzOi8va2VzdHJlbC1zZWFyY2guZXhhbXBsZS8ud2VsbC1rbm93bi9oaXJpbmctaGFybmVzcy5qc29uIn0sImNsaWVudCI6eyJuYW1lIjoiQ2xpZW50Q28iLCJoYXJuZXNzIjoiaHR0cHM6Ly9jbGllbnRjby5leGFtcGxlLy53ZWxsLWtub3duL2hpcmluZy1oYXJuZXNzLmpzb24ifX0
 &resource=https%3A%2F%2Fharness.example.com%2Fh%2Fadnanlodhi
-&client_id=https%3A%2F%2Fagents.example%2Fclients%2Fnorthwind-recruiting
+&client_id=https%3A%2F%2Fagents.example%2Fclients%2Fkestrel-search
 &client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3Aclient-assertion-type%3Ajwt-bearer
 &client_assertion=eyJhbGciOiJFUzI1NiIs...
 ```
@@ -106,9 +106,9 @@ The owner's host shows Adnan:
 - the verified domain, `agents.example`;
 - that the requester is an agent;
 - the purpose;
-- Northwind Talent and ClientCo, with the public parts of their harnesses.
+- Kestrel Search and ClientCo, with the public parts of their harnesses.
 
-Northwind Talent's harness lists the agent's `client_id` in `access.authorized_requesters`, so "on behalf of Northwind Talent" is shown as **confirmed**. Had it not, it would show as **claimed**.
+Kestrel Search's harness lists the agent's `client_id` in `access.authorized_requesters`, so "on behalf of Kestrel Search" is shown as **confirmed**. Had it not, it would show as **claimed**.
 
 The host fetches those harness URLs as untrusted input. It uses HTTPS only, refuses private and loopback addresses, sets short timeouts and size limits, and never follows a redirect to another host.
 
@@ -172,7 +172,7 @@ Host: as.harness.example.com
 Content-Type: application/x-www-form-urlencoded
 
 token=sbjsbhs(/SSJHBSUSSJHVhjsgvhsgvshgsv&token_type_hint=access_token
-&client_id=https%3A%2F%2Fagents.example%2Fclients%2Fnorthwind-recruiting
+&client_id=https%3A%2F%2Fagents.example%2Fclients%2Fkestrel-search
 &client_assertion_type=urn%3Aietf%3Aparams%3Aoauth%3Aclient-assertion-type%3Ajwt-bearer
 &client_assertion=eyJhbGciOiJFUzI1NiIs...
 ```
