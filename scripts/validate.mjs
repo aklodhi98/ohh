@@ -2,7 +2,7 @@
 // and every fixture in an *invalid* folder is rejected by its schema.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { resolveHarness } from './lib/resolve.mjs';
+import { resolveExample } from './lib/examples.mjs';
 import { loadValidators, readJson, root } from './lib/schemas.mjs';
 
 const validators = loadValidators();
@@ -36,11 +36,16 @@ const checks = [
   {
     label: 'v0.3 resolved',
     validator: validators.resolved,
-    // Each <name>.published.json with a matching <name>.protected.json is merged, then validated.
-    valid: jsonFiles('examples/v0.3')
-      .filter((f) => f.endsWith('.published.json'))
-      .filter((f) => existsSync(join(root, f.replace('.published.json', '.protected.json')))),
-    prepare: (published, file) => resolveHarness(published, readJson(file.replace('.published.json', '.protected.json'))),
+    // Each <name>.published.json is merged with its <name>.protected.json, then validated.
+    // A published example with non-public sections and no protected file fails.
+    valid: jsonFiles('examples/v0.3').filter((f) => f.endsWith('.published.json')),
+    prepare: (published, file) => {
+      const protectedPath = file.replace('.published.json', '.protected.json');
+      const protectedFile = existsSync(join(root, protectedPath)) ? readJson(protectedPath) : null;
+      const { resolved, note } = resolveExample(published, protectedFile, protectedPath);
+      if (note) console.log(`note ${file}: ${note}`);
+      return resolved;
+    },
     invalid: jsonFiles('tests/v0.3/resolved-invalid'),
   },
   {
