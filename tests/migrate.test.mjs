@@ -134,3 +134,25 @@ test('rejects a base URL with a query or fragment', () => {
     assert.throws(() => migrate(structuredClone(v02), { baseUrl: bad }), /query or fragment/);
   }
 });
+
+test('warns when a custom v0.2 scope is dropped', () => {
+  const input = structuredClone(v02);
+  input.offer.rates.scopes_required = ['read:rates', 'x-acme:rates.negotiate'];
+  const { published, warnings } = run(input);
+  assert.deepEqual(published.offer.data.rates.scopes_required, ['ohh:rates.read']);
+  const dropped = warnings.filter((w) => w.includes('x-acme:rates.negotiate'));
+  assert.equal(dropped.length, 1);
+  assert.match(dropped[0], /offer\.rates/);
+  assert.ok(!warnings.some((w) => w.includes('"read:rates"')), 'the standard scope has an ohh: equivalent');
+});
+
+test('warns when a public v0.2 section lists scopes', () => {
+  const input = structuredClone(v02);
+  input.proof.scopes_required = ['read:portfolio'];
+  const { warnings } = run(input);
+  assert.ok(warnings.some((w) => w.includes('read:portfolio') && w.includes('proof')));
+});
+
+test('the stock v0.2 example drops no scopes', () => {
+  assert.ok(!run().warnings.some((w) => w.includes('scope')));
+});
