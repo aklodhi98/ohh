@@ -294,6 +294,7 @@ The published file contains your public sections and your policies, plus an `acc
 
 - `scripts/`
   - `migrate-0.2-to-0.3.mjs` — turns a v0.2 harness into a v0.3 published file and a protected sections file
+  - `ohh-validate.mjs` — checks one harness, resolved harness, purpose claim or consent log, from a file path or an HTTPS URL: `node scripts/ohh-validate.mjs <file-or-https-url>`. It exits 1 and prints the errors if the document is not valid.
   - `validate.mjs` — schema checks run in CI (`npm test`): every example must validate, and every file in a `tests/**/…-invalid/` folder must be rejected
 
 ---

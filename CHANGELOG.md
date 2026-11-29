@@ -4,6 +4,7 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
+- `scripts/ohh-validate.mjs`, also available as the `ohh-validate` bin entry: checks a harness, purpose claim or consent log from a file path or an HTTPS URL, against the v0.3 schemas, or v0.2 if `version` says so. URL fetches use HTTPS only, a 10-second timeout and a 1 MiB limit.
 - The v0.3.1 students proposal (`docs/proposals/v0.3.1-students.md`) is withdrawn. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records.
 - The project moved back to its author's GitHub account and is no longer stewarded by Guidebeam. It is maintained by Adnan Lodhi. Repository links now point to `github.com/aklodhi98/ohh`.
 - The v0.3 proposal no longer names a company in its provenance example or links to an internal tracker.
