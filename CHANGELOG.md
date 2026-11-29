@@ -7,6 +7,10 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 - The v0.3.1 students proposal (`docs/proposals/v0.3.1-students.md`) is withdrawn. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records.
 - The project moved back to its author's GitHub account and is no longer stewarded by Guidebeam. It is maintained by Adnan Lodhi. Repository links now point to `github.com/aklodhi98/ohh`.
 - The v0.3 proposal no longer names a company in its provenance example or links to an internal tracker.
+- Repository tooling is stricter. The resolver checks each protected section's `href` and `scopes_required` against its reference, and the protected file's `resource` and `version` against the harness. The validator fails when a published example with non-public sections has no protected file, and it checks consent log fields against each other (requester domain, and each revocation against its grant). The migration command warns for every v0.2 scope it drops, and reports a missing or malformed input file in one line.
+- The README's delegate and quote-request passages now match v0.3: delegates are host-specific and quote requests are a reserved scope.
+- The access walkthrough's recruiter is renamed Kestrel Search, so it isn't confused with the Northwind employer example.
+- `llms.txt` and `spec.json` corrections: `access` listed once, provenance on every claim type, and individual and organisation harnesses marked experimental.
 - Early draft proposal for two-way trust between agents (`docs/proposals/agent-mediated-trust.md`): staged disclosure in both directions, with conditions, exchanges and rules for agents. Targeted at v0.5.
 
 ## 0.3.0 — 2026-11-28
