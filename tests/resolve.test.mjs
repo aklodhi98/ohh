@@ -76,3 +76,35 @@ test('throws when a nested reference already carries data', () => {
     /identity\.contact.*carries data/,
   );
 });
+
+const single = (section) => file({ [`${H}/sections/proof`]: section });
+
+test('throws when the section names a different href', () => {
+  const published = { proof: ref('proof') };
+  const section = { ...ref('proof'), href: `${H}/sections/other`, data: {} };
+  assert.throws(() => resolveHarness(published, single(section)), /href/);
+});
+
+test('throws when scopes differ', () => {
+  const published = { proof: ref('proof') };
+  const section = { ...ref('proof', 'permissioned', 'ohh:proof.full.read'), data: {} };
+  assert.throws(() => resolveHarness(published, single(section)), /scopes_required/);
+});
+
+test('accepts the same scopes in a different order', () => {
+  const published = { proof: { ...ref('proof'), scopes_required: ['ohh:proof.read', 'ohh:identity.read'] } };
+  const section = { ...ref('proof'), scopes_required: ['ohh:identity.read', 'ohh:proof.read'], data: {} };
+  assert.doesNotThrow(() => resolveHarness(published, single(section)));
+});
+
+test('throws when the protected file is for a different resource', () => {
+  const published = { access: { resource: H }, proof: ref('proof') };
+  const protectedFile = { ...single({ ...ref('proof'), data: {} }), resource: 'https://host.example/h/y' };
+  assert.throws(() => resolveHarness(published, protectedFile), /resource/);
+});
+
+test('throws when the protected file has a different version', () => {
+  const published = { version: '0.3.0', access: { resource: H }, proof: ref('proof') };
+  const protectedFile = { ...single({ ...ref('proof'), data: {} }), version: '0.3.1' };
+  assert.throws(() => resolveHarness(published, protectedFile), /version/);
+});
