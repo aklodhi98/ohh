@@ -5,6 +5,9 @@
   "description": "Schema checks for the Open Hiring Harness specification",
   "license": "Apache-2.0",
   "type": "module",
+  "bin": {
+    "ohh-validate": "scripts/ohh-validate.mjs"
+  },
   "scripts": {
     "test": "node scripts/validate.mjs && node --test \"tests/**/*.test.mjs\""
   },
