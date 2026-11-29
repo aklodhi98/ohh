@@ -36,10 +36,10 @@ A harness may have no published file at all.
 
 ## How a v0.3 harness is built
 
-- **Two surfaces.** The published file holds only `public` sections, the policy blocks (`profile`, `access`, `privacy`, `consent`, `requester_policy`) and an `access` block. A `permissioned` or `private` section in the published file has no `data`, only an `href` on the protected resource and its `scopes_required`.
+- **Two surfaces.** The published file holds only `public` sections and the policy blocks (`profile`, `access`, `privacy`, `consent`, `requester_policy`). A `permissioned` or `private` section in the published file has no `data`, only an `href` on the protected resource and its `scopes_required`.
 - **Sections:** `identity` (with `identity.contact` inside it), `offer` (with `offer.rates` inside it), `availability.summary`, `availability.detail`, `proof`, `reputation.redacted`, `reputation.full`, `career_fit`. Each has a read scope such as `ohh:rates.read`.
 - **Profile kinds.** `entity_type` is `individual` or `organization`. `profile.kind` is `independent`, `job_seeker` or `employee` for individuals, and `employer` or `recruiter` for organisations.
-- **Provenance on every claim.** Each skill, reference, case study and career-fit item says whether it is `self_declared`, `assessed`, `first_party`, `attested` or `inferred`. Do not present `inferred` claims as the owner's own statements. Provenance labels evidence; it is never a score.
+- **Provenance on every claim.** Each skill, reputation claim, endorsement, case study, career-fit item and organisation registration says whether it is `self_declared`, `assessed`, `first_party`, `attested` or `inferred`. Do not present `inferred` claims as the owner's own statements. Provenance labels evidence; it is never a score.
 - **Standard codes** for skills and occupations: O*NET-SOC, ESCO, ANZSCO, OSCA, ISCO-08, or `x-` custom systems.
 
 ## Requesting a protected section
