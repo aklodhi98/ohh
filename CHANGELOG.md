@@ -4,6 +4,7 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
+- `scripts/import-json-resume.mjs` starts a v0.3 harness from a JSON Resume. Basics become `identity`, `skills` become self-declared skills, and `work` and `projects` with a url become case studies in a `permissioned` `proof` section. The email goes in a `permissioned` `identity.contact` section. It prints a warning for every field it can't map.
 - The v0.3.1 students proposal (`docs/proposals/v0.3.1-students.md`) is withdrawn. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records.
 - The project moved back to its author's GitHub account and is no longer stewarded by Guidebeam. It is maintained by Adnan Lodhi. Repository links now point to `github.com/aklodhi98/ohh`.
 - The v0.3 proposal no longer names a company in its provenance example or links to an internal tracker.

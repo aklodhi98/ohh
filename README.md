@@ -294,6 +294,7 @@ The published file contains your public sections and your policies, plus an `acc
 
 - `scripts/`
   - `migrate-0.2-to-0.3.mjs` — turns a v0.2 harness into a v0.3 published file and a protected sections file
+  - `import-json-resume.mjs` — starts a v0.3 harness from a [JSON Resume](https://jsonresume.org/schema), putting contact details and proof in the protected sections file and warning about every field it can't map
   - `validate.mjs` — schema checks run in CI (`npm test`): every example must validate, and every file in a `tests/**/…-invalid/` folder must be rejected
 
 ---
