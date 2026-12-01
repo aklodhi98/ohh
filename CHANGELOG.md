@@ -4,6 +4,7 @@ All notable changes to the Open Hiring Harness are recorded here. The format fol
 
 ## Unreleased
 
+- Research note for v0.4: `docs/research/v0.4-verifiable-credentials.md` covers verifiable credentials for `attested` claims, selective disclosure options, placement in a harness and the questions for the maintainer. It recommends but decides nothing.
 - The v0.3.1 students proposal (`docs/proposals/v0.3.1-students.md`) is withdrawn. Harnesses are for people aged 18 or over, and OHH isn't designed for school students' records.
 - The project moved back to its author's GitHub account and is no longer stewarded by Guidebeam. It is maintained by Adnan Lodhi. Repository links now point to `github.com/aklodhi98/ohh`.
 - The v0.3 proposal no longer names a company in its provenance example or links to an internal tracker.
